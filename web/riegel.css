@@ -1,0 +1,927 @@
+/*
+ * Riegel – die ganze Gestaltung in einer Datei (docs/gestaltung.md).
+ *
+ * Ruhig, klar, verlässlich: neutrale Flächen, ein Riegel-Blau für Handlungen,
+ * Grün, Bernstein und Rot nur für Zustände. Eine Spalte in der Mitte, oben die
+ * Kopfleiste mit den vier Bereichen, am Handy unten die Tableiste. Hell und dunkel
+ * folgen dem Betriebssystem. Neue Oberflächen nutzen nur diese Variablen.
+ */
+
+:root {
+  color-scheme: light dark;
+  --inhalt: 800px;          /* eine Spalte für Kopfleiste und Seiten */
+  --rand: 24px;
+  --kopf-h: 60px;
+  --tab-h: 62px;
+  --knopf-w: 188px;         /* Knöpfe neben einem Feld sind gleich breit */
+
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-3: #e8ebf0;
+  --border: #e2e5ea;
+  --border-strong: #cbd0d8;
+  --text: #15171c;
+  --muted: #5b6270;
+  --faint: #8b929e;
+  --hover: rgba(21, 23, 28, 0.045);
+  --active: rgba(21, 23, 28, 0.075);
+
+  --accent: #2f5be0;
+  --accent-hover: #244ecb;
+  --accent-text: #2f5be0;
+  --accent-soft: #edf1fd;
+  --on-accent: #ffffff;
+
+  --safe: #157347;
+  --safe-soft: #e6f4ec;
+  --warn: #975a00;
+  --warn-soft: #fcf2df;
+  --danger: #bf342c;
+  --danger-soft: #fcebe9;
+  --danger-fill: #bf342c;   /* Fläche des Knopfs vor Endgültigem; darauf steht Weiß */
+
+  --popover-bg: #ffffff;
+  --toast-bg: #1d2026;
+  --toast-text: #f3f4f6;
+  --backdrop: rgba(13, 16, 22, 0.44);
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-s: 0 1px 3px rgba(16, 24, 40, 0.07), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-l: 0 24px 56px rgba(16, 24, 40, 0.18), 0 0 0 1px rgba(16, 24, 40, 0.06);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  --icon-stroke: 1.6;
+
+  --r-s: 6px;
+  --r: 8px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --surface: #171a1f;
+    --surface-2: #1e2228;
+    --surface-3: #272c34;
+    --border: #282d35;
+    --border-strong: #3a414c;
+    --text: #e9ebef;
+    --muted: #9ca3af;
+    --faint: #6e7581;
+    --hover: rgba(255, 255, 255, 0.05);
+    --active: rgba(255, 255, 255, 0.085);
+    --accent: #4a6ff0;
+    --accent-hover: #5c7ff4;
+    --accent-text: #8ea7ff;
+    --accent-soft: rgba(99, 131, 255, 0.15);
+    --safe: #4cc38a;
+    --safe-soft: rgba(76, 195, 138, 0.14);
+    --warn: #f0b155;
+    --warn-soft: rgba(240, 177, 85, 0.14);
+    --danger: #f47c74;
+    --danger-soft: rgba(244, 124, 116, 0.14);
+    --danger-fill: #c8443c;
+    --popover-bg: #1c2026;
+    --toast-bg: #2a2f37;
+    --toast-text: #f3f4f6;
+    --backdrop: rgba(0, 0, 0, 0.6);
+    --shadow-xs: none;
+    --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-l: 0 24px 56px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* ------------------------------------------------------------- Grundlage -- */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--font);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.3; letter-spacing: -0.005em; }
+h1 { font: 600 24px/1.25 var(--font-display); letter-spacing: -0.015em; }
+h2 { font-size: 15px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent-text); text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+small { font-size: 12.5px; }
+strong { font-weight: 600; }
+code, kbd, .mono { font-family: var(--mono); font-size: 12.5px; }
+hr { height: 1px; margin: 4px 0; border: 0; background: var(--border); }
+ol, ul { margin: 0; padding-left: 20px; }
+li + li { margin-top: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+
+.muted, .klein, .field-hint { color: var(--muted); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.klein { font-size: 12.5px; line-height: 1.5; }
+.laden { margin: 40px; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stack > .btn-quiet { align-self: flex-start; }
+
+/* Symbole: 24er-Raster, eine Linie, Farbe des Textes. */
+.ikon {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: var(--icon-stroke);
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Das Zeichen: weiß auf einer Kachel in Riegel-Blau, wie das App-Symbol. */
+.logo-kachel {
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff;
+}
+.logo { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------- Knöpfe -- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--border-strong); border-radius: var(--r);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs);
+  font: 500 13.5px/1.2 var(--font); text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.btn:hover { background: var(--surface-2); color: var(--text); }
+.btn:active { background: var(--surface-3); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.btn:disabled:hover { background: var(--surface); }
+.btn-primary { background: var(--accent); border-color: transparent; color: var(--on-accent); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12); }
+.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+.btn-primary:active { background: var(--accent-hover); }
+.btn-primary:disabled:hover { background: var(--accent); }
+.btn-quiet { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
+.btn-quiet:hover { background: var(--hover); color: var(--text); }
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { color: var(--danger); background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 35%, var(--border-strong)); }
+/* Bestätigen von Endgültigem in einer Rückfrage: rot gefüllt, der Fokus steht auf „Abbrechen“. */
+.btn-gefahr { background: var(--danger-fill); border-color: transparent; color: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12); }
+.btn-gefahr:hover, .btn-gefahr:active { background: color-mix(in srgb, var(--danger-fill) 88%, #000); color: #fff; }
+.btn-gefahr:disabled:hover { background: var(--danger-fill); }
+.btn-small { min-height: 30px; padding: 0 10px; font-size: 12.5px; gap: 6px; }
+/* Knopf, der wie ein Verweis aussieht: für Nebenwege wie „Passwort vergessen?“. */
+.link-knopf {
+  align-self: flex-start; padding: 4px 0; border: 0; border-radius: var(--r-s); background: none;
+  color: var(--accent-text); font: inherit; font-size: 13.5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.link-knopf:hover { color: var(--accent-hover); }
+.btn .ikon { width: 16px; height: 16px; margin-left: -2px; }
+.btn-small .ikon { width: 15px; height: 15px; }
+.btn-zurueck { align-self: flex-start; padding-left: 6px; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--r); background: transparent; color: var(--muted);
+  cursor: pointer; transition: background-color 120ms, color 120ms;
+}
+.icon-btn:hover { background: var(--hover); color: var(--text); }
+.icon-btn:disabled { opacity: 0.4; cursor: default; background: transparent; }
+.icon-btn-danger:hover { color: var(--danger); background: var(--danger-soft); }
+
+/* Knöpfe stehen rechts: in der Zeile ihrer Felder oder, ohne Felder, rechtsbündig darunter. */
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+
+/* Feldzeile: Felder nebeneinander, am Ende der Knopf auf Höhe der Eingaben. Wird es zu eng,
+   rutscht der Knopf rechtsbündig in die nächste Zeile. */
+.feldzeile { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.feldzeile > .field { flex: 1 1 160px; }
+.feldzeile > .field-schmal { flex: 0 1 96px; min-width: 80px; }
+.feldzeile > .btn, .feldzeile > .icon-btn { flex: none; margin-left: auto; min-height: 38px; }
+.feldzeile > .icon-btn { height: 38px; }
+
+/* ---------------------------------------------------------------- Felder -- */
+
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label, label.field { font-size: 13px; font-weight: 500; }
+.field-hint { font-size: 12.5px; line-height: 1.45; }
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%; min-width: 0; min-height: 38px; padding: 0 12px;
+  border: 1px solid var(--border-strong); border-radius: var(--r);
+  background: var(--surface); color: var(--text);
+  font: 14px/1.4 var(--font);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+textarea { padding: 9px 12px; resize: vertical; }
+select { padding-right: 34px; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 16px top 50%, right 11px top 50%;
+  background-size: 5px 5px; background-repeat: no-repeat; }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:hover:not(:disabled):not(:focus), select:hover:not(:disabled):not(:focus), textarea:hover:not(:focus) { border-color: color-mix(in srgb, var(--border-strong) 70%, var(--text)); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+input[aria-invalid="true"] { border-color: var(--danger); }
+input:disabled, select:disabled { opacity: 0.55; }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.schluesselfeld { font-family: var(--mono) !important; letter-spacing: 0.4px; text-transform: uppercase; }
+
+/* Kästchen mit Text: Titel und darunter ein Satz Erklärung. */
+.check, .regel-check, .wf-protection { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.check > span { display: flex; flex-direction: column; gap: 2px; }
+.check small { color: var(--muted); line-height: 1.45; }
+
+/* Meldung unter einem Formular: leer nimmt sie keinen Platz. */
+.meldung { color: var(--danger); font-size: 13px; }
+.meldung:empty { display: none; }
+.meldung.gut { color: var(--safe); }
+
+/* ------------------------------------------------- Hinweise und Zustände -- */
+
+.notice {
+  position: relative; display: flex; flex-direction: column; gap: 2px;
+  padding: 11px 14px 11px 34px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: var(--r-m);
+  background: var(--accent-soft); line-height: 1.5;
+}
+.notice::before {
+  content: ""; position: absolute; left: 15px; top: 18px;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.notice-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+.notice-warn::before { background: var(--warn); }
+.notice-error { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 24%, transparent); }
+.notice-error::before { background: var(--danger); }
+.hinweis-zeile { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.hinweis-zeile > span { flex: 1 1 220px; }
+
+/* Zustand als Wort mit Punkt davor: grün an, Bernstein Vorsicht, rot aus, grau neutral. */
+.wert-punkt { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+.wert-punkt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.wert-punkt[data-art="an"]::before { background: var(--safe); }
+.wert-punkt[data-art="warn"]::before { background: var(--warn); }
+.wert-punkt[data-art="aus"]::before { background: var(--danger); }
+
+/* Pille: Zustand in einer getönten Kapsel, etwa am Ende einer Zeile. */
+.pille {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  min-height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 500; white-space: nowrap;
+}
+.pille::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.8; }
+.pille[data-art="an"] { background: var(--safe-soft); color: var(--safe); }
+.pille[data-art="warn"] { background: var(--warn-soft); color: var(--warn); }
+.pille[data-art="aus"] { background: var(--danger-soft); color: var(--danger); }
+
+/* Das Licht: grün wirkt, Bernstein pausiert, rot aus. */
+.licht { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--faint); }
+[data-art="aktiv"] > .licht, .licht[data-art="aktiv"] { background: var(--safe); box-shadow: 0 0 0 3px color-mix(in srgb, var(--safe) 22%, transparent); }
+[data-art="pausiert"] > .licht, .licht[data-art="pausiert"], [data-art="wartet"] > .licht { background: var(--warn); }
+[data-art="aus"] > .licht, .licht[data-art="aus"] { background: var(--danger); }
+
+/* ------------------------------------------------------------- Rahmen -- */
+
+/* Kopfleiste und Seiten teilen eine Spalte: Zeichen, Reiter und Pause stehen über dem Inhalt. */
+.rahmen { width: 100%; max-width: calc(var(--inhalt) + 2 * var(--rand)); margin: 0 auto; padding: 0 var(--rand); }
+
+.kopfleiste {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.kopf-innen { display: flex; align-items: center; gap: 24px; height: var(--kopf-h); }
+.brand { display: inline-flex; align-items: center; gap: 9px; flex: none; min-width: 0; color: var(--text); text-decoration: none; border-radius: var(--r); }
+.brand:hover { color: var(--text); }
+.wortmarke { display: flex; flex-direction: column; line-height: 1.05; }
+.markenname { font: 650 17px/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--text); }
+
+/* Reiter: die vier Bereiche; der gewählte trägt unten eine blaue Linie auf der Kante der Leiste. */
+.reiter { display: flex; align-items: stretch; align-self: stretch; gap: 2px; min-width: 0; }
+.reiter-link {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px;
+  color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.reiter-link::after {
+  content: ""; position: absolute; left: 11px; right: 11px; bottom: -1px; height: 2px; border-radius: 2px 2px 0 0;
+  background: transparent;
+}
+.reiter-link:hover { color: var(--text); }
+.reiter-link[aria-current="page"] { color: var(--text); }
+.reiter-link[aria-current="page"]::after { background: var(--accent); }
+.reiter-link .ikon { display: none; }
+.reiter-link:focus-visible { outline-offset: -6px; border-radius: var(--r); }
+
+.kopf-rechts { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; flex: 0 1 auto; min-width: 0; }
+#kopfaktion { display: flex; }
+#kopfaktion .btn { min-height: 34px; }
+
+/* Zustand als Pille: ein Klick führt zu den Geräten. */
+.status-pille {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px 0 11px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted);
+  font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  min-width: 0; transition: background-color 120ms;
+}
+.status-pille .licht { flex: none; }
+.status-pille .licht-text { overflow: hidden; text-overflow: ellipsis; }
+.status-pille:hover { color: var(--text); background: var(--surface-3); }
+.status-pille[data-art="aktiv"] { background: var(--safe-soft); color: var(--safe); }
+.status-pille[data-art="pausiert"], .status-pille[data-art="wartet"] { background: var(--warn-soft); color: var(--warn); }
+.status-pille[data-art="aus"] { background: var(--danger-soft); color: var(--danger); }
+.status-pille[data-art]:hover { filter: brightness(0.97); }
+
+/* Tableiste: am Handy unten, sonst verborgen. */
+.tableiste { display: none; }
+
+.hinweise { padding-top: 20px; }
+.hinweise:not(:has(> :not([hidden]))) { display: none; }
+#warnhinweis { display: grid; gap: 8px; }
+#warnhinweis[hidden] { display: none; }
+
+/* --------------------------------------------------------------- Seiten -- */
+
+#seite { flex: 1; min-width: 0; }
+.page {
+  width: 100%; max-width: calc(var(--inhalt) + 2 * var(--rand)); margin: 0 auto;
+  padding: 28px var(--rand) 72px; display: flex; flex-direction: column; gap: 16px;
+}
+
+/* Seitenkopf: Titel, höchstens ein Satz, rechts die wichtigste Handlung der Seite. */
+.seitenkopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 4px; }
+.seitenkopf-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 260px; }
+.seitenkopf-text p { color: var(--muted); }
+/* Der Titel bekommt nach einem Seitenwechsel den Fokus, damit Vorleseprogramme ihn ansagen; einen Ring braucht er nicht. */
+#seitentitel:focus { outline: none; }
+.seitenkopf-aktionen { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.seitenkopf.mit-symbol { align-items: center; flex-wrap: nowrap; }
+.seitenkopf > .symbol-kachel {
+  width: 24px; height: 24px; padding: 12px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs);
+}
+
+/* Zurück zur übergeordneten Seite. */
+.zurueck {
+  display: inline-flex; align-items: center; gap: 2px; align-self: flex-start;
+  margin: -6px 0 -4px -8px; padding: 4px 8px 4px 4px; border-radius: var(--r-s);
+  color: var(--muted); font-size: 13.5px; font-weight: 500; text-decoration: none;
+}
+.zurueck:hover { background: var(--hover); color: var(--text); }
+.zurueck .ikon { width: 18px; height: 18px; }
+
+/* Überschrift über einer Gruppe von Tafeln oder Zeilen. */
+.gruppe-titel { margin: 12px 4px -6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------- Tafeln -- */
+
+/* Tafel: eine Aufgabe in einem ruhigen Kasten. Alle Tafeln einer Seite sind gleich breit. */
+.tafel, .card {
+  display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--r-l);
+  background: var(--surface); box-shadow: var(--shadow-xs);
+}
+.tafel-kopf, .karte-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tafel-titel, .karte-kopf-zeile { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tafel-titel p, .karte-kopf-zeile p { color: var(--muted); }
+.tafel-rechts { flex: none; display: flex; align-items: center; gap: 6px; }
+.wf-section-title, .karte-kopf-zeile h3 { display: flex; align-items: center; gap: 9px; font: 600 15px/1.3 var(--font-display); }
+.wf-section-title .ikon, .karte-kopf-zeile h3 .ikon { color: var(--accent-text); }
+.tafel-verweis {
+  display: inline-flex; align-items: center; gap: 2px; align-self: flex-start;
+  font-size: 13.5px; font-weight: 500; text-decoration: none;
+}
+.tafel-verweis:hover { text-decoration: underline; }
+.tafel-verweis .ikon { width: 16px; height: 16px; }
+.pause-dauern { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+/* Tafel ohne Innenabstand: die Zeilen reichen bis an den Rand. */
+.tafel-liste { padding: 0; gap: 0; overflow: hidden; }
+.tafel-liste > .tafel-kopf { padding: 18px 24px 4px; }
+
+/* Tafel für Gefährliches: ganz unten, mit rotem Knopf. */
+.tafel-gefahr { border-color: color-mix(in srgb, var(--danger) 25%, var(--border)); }
+
+/* Leerer Zustand: Symbol, ein Satz, eine Handlung. */
+.leer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; text-align: center; }
+.leer .symbol-kachel { margin-bottom: 4px; }
+.leer strong { font: 600 15px/1.3 var(--font-display); }
+.leer p { color: var(--muted); max-width: 380px; }
+.leer .aktionen, .leer .btn { margin-top: 6px; justify-content: center; }
+
+/* Symbol in einer Kachel: vor Geräten, Einstellungen und leeren Zuständen. */
+.symbol-kachel {
+  box-sizing: content-box; width: 18px; height: 18px; padding: 9px;
+  border-radius: var(--r-m); background: var(--surface-2); color: var(--text);
+}
+.symbol-kachel.akzent { background: var(--accent-soft); color: var(--accent-text); }
+.geraet-symbol.symbol-kachel { width: 20px; height: 20px; padding: 8px; }
+
+/* Liste in einer Tafel: Symbol, Titel mit einem Satz, rechts Zustand und Pfeil. */
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste > li { margin: 0; }
+.liste > li + li > .listen-zeile { border-top: 1px solid var(--border); }
+.listen-zeile {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 24px;
+  border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; text-decoration: none;
+  cursor: pointer; transition: background-color 120ms;
+}
+.listen-zeile:hover { background: var(--hover); color: var(--text); }
+.listen-zeile.gefahr strong, .listen-zeile.gefahr .symbol-kachel { color: var(--danger); }
+.listen-zeile.gefahr .symbol-kachel { background: var(--danger-soft); }
+.listen-zeile.gefahr:hover { background: var(--danger-soft); }
+.listen-zeile:focus-visible { outline-offset: -2px; }
+.zeile-haupt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zeile-haupt strong { font-weight: 500; overflow-wrap: anywhere; }
+.zeile-haupt small { color: var(--muted); }
+.zeile-ende { flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto; color: var(--muted); font-size: 13px; }
+.zeile-ende > .pfeil { width: 18px; height: 18px; color: var(--faint); }
+.tafel:not(.tafel-liste) .liste .listen-zeile { padding-left: 0; padding-right: 0; }
+
+/* Zeile: Titel mit einem Satz links, rechts Wert oder Bedienelement. */
+.zeile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 52px; padding: 10px 0;
+  border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none;
+}
+.zeile:last-child { border-bottom: 0; }
+.zeile-text { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zeile-text strong { font-weight: 500; }
+.zeile-text small { color: var(--muted); line-height: 1.45; }
+.zeile-wert { flex: none; max-width: 100%; margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; }
+.zeile-wert .btn { color: var(--text); }
+.zeilen { display: flex; flex-direction: column; }
+.countdown { margin: 2px 0; color: var(--text); font: 600 20px/1.35 var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* Angaben (dl): Bezeichnung links, Wert rechts. */
+.angaben { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 24px; margin: 0; }
+.angaben dt { color: var(--muted); }
+.angaben dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Kennzahlen: kleine Kacheln nebeneinander, etwa oben im Verlauf. */
+.kennzahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.kennzahl {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--shadow-xs);
+}
+.kennzahl dt { color: var(--muted); font-size: 12.5px; }
+.kennzahl dd { margin: 0; font: 600 20px/1.25 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kennzahl[data-art="aus"] dd { color: var(--danger); }
+
+/* ---------------------------------------------------- Geräte und Codes -- */
+
+.liste-schlicht { list-style: none; margin: 0; padding: 0; }
+.liste-schlicht li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0;
+  padding: 12px 0; border-top: 1px solid var(--border);
+}
+.liste-schlicht li:first-child { border-top: 0; }
+.geraet-text { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.geraet-text strong { font-weight: 500; overflow-wrap: anywhere; }
+.geraet-text small { color: var(--muted); }
+.geraet-knoepfe { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-left: auto; }
+.geraet-knoepfe .icon-btn { width: 32px; height: 32px; }
+
+.geraet-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Geräteart als Kacheln mit dem Bild eines typischen Geräts. */
+.art-wahl { min-width: 0; margin: 0; padding: 0; border: 0; }
+.art-wahl legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 500; }
+.art-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.art-option {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 92px; padding: 14px 8px 12px; border: 1px solid var(--border); border-radius: var(--r-l);
+  background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.3; text-align: center; cursor: pointer;
+  transition: border-color 120ms, background-color 120ms, color 120ms;
+}
+.art-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.art-option .ikon { width: 30px; height: 30px; stroke-width: 1.35; }
+.art-option:hover { border-color: var(--border-strong); color: var(--text); }
+.art-option:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--text); }
+.art-option:has(input:checked) .ikon { color: var(--accent-text); }
+.art-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Einrichtung eines Geräts: QR-Code, Befehl oder Link in einem ruhigen Kasten. */
+.einrichtung:not(:empty) { padding: 16px; border-radius: var(--r-l); background: var(--surface-2); }
+.hinweisliste { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.hinweisliste li + li { margin-top: 0; }
+.unterwegs-schritte { display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.unterwegs-schritte li + li { margin-top: 0; }
+.qr {
+  display: block; width: min(240px, 100%); height: auto; padding: 12px;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-l);
+}
+.befehl {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--surface); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; user-select: all;
+}
+.schluessel {
+  padding: 16px; border: 1px dashed var(--border-strong); border-radius: var(--r-m);
+  background: var(--surface-2); font: 600 16px/1.5 var(--mono); letter-spacing: 1px; text-align: center; overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------- Einstellungen -- */
+
+.fusszeile { padding: 8px 4px 0; color: var(--faint); font-size: 12.5px; text-align: center; }
+
+/* Rechtstexte und Hinweise: ruhiger Lesetext. */
+.lesetext { display: flex; flex-direction: column; gap: 10px; line-height: 1.65; }
+.lesetext h3 { margin-top: 14px; font-size: 15px; }
+.lesetext h3:first-child { margin-top: 0; }
+.lesetext ul, .lesetext ol { display: flex; flex-direction: column; gap: 4px; }
+.lesetext li + li { margin-top: 0; }
+.lesetext .stand { color: var(--muted); }
+
+/* ------------------------------------------------------------- Verlauf -- */
+
+.verlauf-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.tag-wahl { display: flex; align-items: center; gap: 4px; flex: 1 1 280px; min-width: 0; }
+.tag-wahl input { flex: 1; min-width: 0; }
+.verlauf-leiste select { flex: 0 1 220px; width: auto; }
+.verlauf-leiste .regel-check { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.verlauf-meiste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.verlauf-meiste li {
+  display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) 6.5rem; align-items: center; gap: 14px; margin: 0;
+}
+.verlauf-meiste-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.verlauf-meiste-wert { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.verlauf-balken { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.verlauf-balken > span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.verlauf-liste, .verlauf-gliste { list-style: none; margin: 0; padding: 0; }
+.verlauf-liste > li, .verlauf-gliste > li { margin: 0; }
+.verlauf-liste > li + li, .verlauf-gliste > li + li { border-top: 1px solid var(--border); }
+.verlauf-kopf { display: flex; align-items: center; gap: 12px; }
+.verlauf-auf {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 6px; margin-left: -6px;
+  border: 0; border-radius: var(--r); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.verlauf-auf:hover { background: var(--hover); }
+.verlauf-auf:focus-visible { outline-offset: -2px; }
+.verlauf-kopf > .pille, .verlauf-kopf > .btn { flex: none; }
+.verlauf-aktiv { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.verlauf-aktiv a { color: inherit; text-decoration: none; }
+.verlauf-aktiv a:hover strong, .verlauf-aktiv a:focus-visible strong { text-decoration: underline; }
+.verlauf-zeit { flex: none; width: 3.2em; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.verlauf-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.verlauf-text strong { font-weight: 500; overflow-wrap: anywhere; }
+.verlauf-text small { color: var(--muted); }
+.verlauf-mehr { padding: 4px 0 14px calc(3.2em + 62px); font-size: 13px; }
+.verlauf-mehr .aktionen { margin-top: 10px; }
+
+/* -------------------------------------------------------------- Webfilter -- */
+
+.wf-rule-form { display: flex; flex-direction: column; gap: 10px; }
+.wf-input-title { font-weight: 600; }
+.wf-url-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.wf-input-wrap { flex: 1; min-width: 0; }
+.wf-input-wrap input { min-height: 42px !important; font-size: 15px; }
+/* Unter dem Feld: links, was die Sperre erfasst, rechts „Optionen“. */
+.wf-status-zeile { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; min-height: 30px; }
+.wf-status-zeile > .wf-preview { flex: 1 1 180px; min-width: 0; padding-top: 5px; }
+.wf-optionen { margin-left: auto; }
+.wf-optionen[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.wf-url-row .btn, .wf-password-row .btn, .wf-password-row input { min-height: 42px; }
+.wf-url-row > .btn, .wf-url-row > .split, .wf-password-row > .btn { flex: none; width: var(--knopf-w); }
+
+/* Geteilter Knopf: links „Website sperren“, rechts der Pfeil zu „Erweiterte Sperre“. */
+.split { position: relative; display: flex; }
+.split .split-haupt { flex: 1; min-width: 0; border-radius: var(--r) 0 0 var(--r); }
+.split .split-pfeil {
+  flex: none; width: 40px; padding: 0; border-radius: 0 var(--r) var(--r) 0;
+  border-left: 1px solid color-mix(in srgb, var(--on-accent) 28%, var(--accent));
+}
+.split-menue {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: max(100%, 320px); padding: 6px;
+  border-radius: var(--r-l); background: var(--popover-bg); box-shadow: var(--shadow-l);
+}
+.menue-eintrag {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 12px;
+  border: 0; border-radius: var(--r); background: transparent; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.menue-eintrag:hover { background: var(--hover); }
+.menue-eintrag:focus-visible { background: var(--hover); outline-offset: -2px; }
+.menue-eintrag .ikon { margin-top: 1px; color: var(--muted); }
+.menue-eintrag > span { display: flex; flex-direction: column; gap: 2px; }
+.menue-eintrag strong { font-weight: 500; }
+.menue-eintrag small { color: var(--muted); }
+.wf-preview { color: var(--muted); font-size: 13px; }
+/* Leere Zustandszeilen nehmen keinen Platz. */
+.wf-preview:empty, p[role="status"]:empty { display: none; }
+.wf-protection { align-items: center; font-size: 13.5px; }
+.wf-key-hint { color: var(--warn); font-size: 12.5px; }
+.wf-options { padding: 14px 16px; border-radius: var(--r-l); background: var(--surface-2); }
+.filter-help { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12.5px; }
+.filter-help:empty { display: none; }
+.filter-help p { display: flex; align-items: flex-start; gap: 6px; }
+.filter-help .ikon { flex: none; width: 15px; height: 15px; margin-top: 1px; }
+.erlaubnis-liste .wf-empty { padding: 10px 0; font-size: 13px; }
+
+.filter-locked p { color: var(--muted); }
+.wf-password-form { display: flex; flex-direction: column; gap: 8px; }
+.wf-password-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.wf-password-row input { flex: 1 1 200px; width: auto; }
+
+.wf-open { gap: 14px; }
+.wf-countdown {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 24px; padding: 0 10px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums;
+}
+.wf-countdown .ikon { width: 14px; height: 14px; }
+.wf-tools { padding: 14px 16px; border-radius: var(--r-l); background: var(--surface-2); }
+.regel-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.wf-table-frame { overflow-x: auto; margin: 0 -24px; }
+.wf-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.wf-table thead th {
+  padding: 8px 12px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+  text-align: left; background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.wf-table th[scope="row"], .wf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; font-weight: 400; }
+.wf-table tr > :first-child { padding-left: 24px; }
+.wf-table tr > :last-child { padding-right: 24px; text-align: right; }
+.wf-table tbody tr { transition: background-color 120ms; }
+.wf-table tbody tr:hover { background: var(--hover); }
+.wf-domain {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 4px 6px; margin-left: -6px;
+  border: 0; border-radius: var(--r-s); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.wf-domain:hover { color: var(--accent-text); }
+.wf-domain strong { font-weight: 500; overflow-wrap: anywhere; }
+.wf-domain .ikon { color: var(--muted); }
+.wf-domain .pfeil { width: 15px; height: 15px; margin-left: -6px; color: var(--faint); }
+.wf-domain:hover .pfeil { color: var(--accent-text); }
+.wf-inactive { display: inline-flex; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 11.5px; font-weight: 500; }
+/* Hinweise unter dem Namen einer Sperre: „Nur genau diese Adresse“, „Kurz erlauben“. */
+.wf-note { display: block; margin: 1px 0 0 28px; color: var(--muted); font-size: 12px; }
+.wf-note-offen { color: var(--warn); }
+.wf-type { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.wf-type .ikon { width: 16px; height: 16px; }
+.wf-extended { color: var(--text); }
+.wf-extended .ikon { color: var(--accent-text); }
+.wf-action {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px;
+  border: 0; border-radius: var(--r); background: transparent; color: var(--muted);
+  font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.wf-action:hover { background: var(--danger-soft); color: var(--danger); }
+.wf-action .ikon { width: 16px; height: 16px; }
+.wf-empty { color: var(--muted); }
+.wf-table .wf-empty { padding: 20px 24px; text-align: left !important; }
+.wf-list-end { color: var(--muted); font-size: 12.5px; }
+.wf-mehr { align-self: center; }
+.tafel-rechts .icon-btn[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent-text); }
+
+/* Weitere Werkzeuge: eine Zeile je Werkzeug; sie klappt an Ort und Stelle auf. */
+.wf-werkzeuge > .tafel-kopf { padding-bottom: 14px; }
+.werkzeug { border-top: 1px solid var(--border); }
+.werkzeug > summary {
+  display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 24px; list-style: none;
+  transition: background-color 120ms;
+}
+.werkzeug > summary::-webkit-details-marker { display: none; }
+.werkzeug > summary:hover { background: var(--hover); }
+.werkzeug > summary:focus-visible { outline-offset: -2px; }
+.werkzeug > summary .pfeil { color: var(--faint); transition: transform 120ms; }
+.werkzeug[open] > summary .pfeil { transform: rotate(180deg); }
+.werkzeug-inhalt { padding: 4px 24px 20px; }
+
+/* Aufklapper: eine Zeile mit Pfeil, kein Kasten. */
+details > summary { cursor: pointer; }
+details.filter-section > summary, .lesetext details > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 42px; font-weight: 500; list-style: none;
+}
+details.filter-section > summary::-webkit-details-marker { display: none; }
+details.filter-section > summary::before {
+  content: ""; width: 7px; height: 7px; margin: 0 4px 0 2px; flex: none;
+  border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted);
+  transform: rotate(-45deg); transition: transform 120ms;
+}
+details[open].filter-section > summary::before { transform: rotate(45deg); }
+details.filter-section { border-top: 1px solid var(--border); }
+details.filter-section > :not(summary) + :not(summary) { margin-top: 10px; }
+details.filter-section > :last-child:not(summary) { margin-bottom: 14px; }
+
+.regel-katalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.regel-dienst {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-l); background: var(--surface);
+}
+.regel-dienst h3 { font-size: 13.5px; }
+.regel-dienst p { color: var(--muted); font-size: 12.5px; }
+.regel-mitglieder { display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px;
+  border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 12px;
+}
+button.chip { min-height: 36px; padding: 0 14px; font-size: 13px; cursor: pointer; transition: background-color 120ms; }
+button.chip:hover { background: var(--surface-3); }
+
+/* ---------------------------------------------------- Fenster (Dialoge) -- */
+
+dialog.sheet {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0;
+  border: 0; border-radius: 16px; background: var(--popover-bg); color: var(--text);
+  box-shadow: var(--shadow-l); overflow: auto;
+}
+dialog.sheet-schmal { width: min(460px, calc(100vw - 24px)); }
+dialog::backdrop { background: var(--backdrop); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 0 24px; }
+.sheet-title { font: 600 18px/1.3 var(--font-display); }
+.sheet-close {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--r); background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
+}
+.sheet-close:hover { background: var(--hover); color: var(--text); }
+.sheet-body { display: flex; flex-direction: column; gap: 14px; padding: 16px 24px 24px; }
+.sheet-body > h2 { font: 600 18px/1.3 var(--font-display); }
+.sheet-close .ikon { width: 18px; height: 18px; }
+/* Fenster mit Handlungen als Liste: Jede Zeile reicht bis an den Rand. */
+.sheet-liste .sheet-body { padding: 10px 0 8px; gap: 12px; }
+.sperre-kopf { display: flex; flex-direction: column; gap: 3px; padding: 0 24px; }
+.sperre-kopf > strong { font: 600 15px/1.3 var(--font-display); overflow-wrap: anywhere; }
+.aktions-liste { border-top: 1px solid var(--border); }
+.aktions-liste .listen-zeile { min-height: 58px; padding: 10px 24px; }
+.aktions-liste > li + li > .aktions-hinweis { border-top: 1px solid var(--border); }
+.aktions-hinweis { display: flex; align-items: center; gap: 10px; padding: 14px 24px; color: var(--muted); font-size: 13px; }
+
+/* Kurze Rückmeldung unten in der Mitte, dunkel wie bei Telefonen. */
+.toast {
+  /* Als Popover liegt die Meldung in der obersten Ebene, also auch über offenen Fenstern. */
+  position: fixed; inset: auto auto 24px 50%; z-index: 50; margin: 0; border: 0; overflow: visible;
+  max-width: min(520px, calc(100vw - 32px)); padding: 11px 18px;
+  border-radius: var(--r-m); background: var(--toast-bg); color: var(--toast-text); box-shadow: var(--shadow-l);
+  font-weight: 500; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity 160ms, transform 160ms;
+}
+.toast:empty { display: none; }
+.toast.zeigen { opacity: 1; transform: translate(-50%, 0); }
+
+/* -------------------------------- Anmeldung, Einrichtung, gesperrte App -- */
+
+.auth-shell, .app-lock-screen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; min-height: 100dvh; padding: 32px 16px;
+}
+.auth-box { width: min(100%, 440px); display: flex; flex-direction: column; gap: 20px; }
+.auth-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.auth-brand, .app-lock-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.auth-brand .logo-kachel, .app-lock-brand .logo-kachel { width: 44px; height: 44px; border-radius: 12px; }
+.auth-brand .logo, .app-lock-brand .logo { width: 28px; height: 28px; }
+.auth-brand .markenname, .app-lock-brand .markenname { font-size: 22px; }
+.auth-claim { color: var(--muted); }
+.auth-points { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; color: var(--muted); text-align: left; }
+.auth-points li + li { margin-top: 0; }
+.auth-points strong { color: var(--text); font-weight: 500; }
+.auth-note { color: var(--muted); }
+.auth-box > form, .app-lock-panel {
+  display: flex; flex-direction: column; gap: 16px; padding: 24px;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-s);
+}
+.auth-box > form .karte-kopf-zeile h2 { font: 600 18px/1.3 var(--font-display); }
+.app-lock-panel { width: min(100%, 400px); }
+.app-lock-heading { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
+.app-lock-heading h1 { font-size: 20px; color: var(--text); }
+.app-lock-panel .meldung:empty { display: none; }
+
+/* Riegel wird geprüft: das Bisherige bleibt verdeckt. */
+html[data-app-prueft] body { visibility: hidden; }
+
+/* Ausdruck des Schlüssels: nur dieser Teil. */
+.druck { display: none; }
+@media print {
+  body.druckt > *:not(#druck) { display: none !important; }
+  body.druckt #druck { display: block; color: #000; font: 14pt/1.5 system-ui, sans-serif; padding: 2cm; }
+  #druck .schluessel { color: #000; background: #fff; border-color: #000; font-size: 20pt; margin: 1cm 0; }
+}
+
+/* ------------------------------------------------------------ Schmal -- */
+
+/* Kopfleiste wird eng: der Zustand zeigt nur noch das Licht. */
+@media (max-width: 899px) {
+  .status-pille { padding: 0 11px; }
+  .status-pille .licht-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kennzahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Handy: oben Zeichen und Zustand, unten die Tableiste mit den vier Bereichen. */
+@media (max-width: 759px) {
+  :root { --rand: 16px; --kopf-h: 56px; }
+  body { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
+  h1 { font-size: 22px; }
+  .kopf-innen { gap: 12px; }
+  .reiter { display: none; }
+  .status-pille .licht-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .tableiste {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-top: 1px solid var(--border);
+  }
+  .tab-link {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0;
+    color: var(--muted); font-size: 11px; font-weight: 500; text-decoration: none;
+  }
+  .tab-link .ikon { width: 23px; height: 23px; }
+  .tab-link[aria-current="page"] { color: var(--accent-text); }
+  .tab-link > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .knopf-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #kopfaktion .btn { width: 36px; min-height: 36px; padding: 0; }
+  #kopfaktion .btn .ikon { margin: 0; }
+  .hinweise { padding-top: 14px; }
+  .page { padding: 20px var(--rand) 40px; gap: 14px; }
+  .seitenkopf { align-items: flex-start; }
+  .tafel, .card { padding: 18px 16px; border-radius: 12px; }
+  .tafel-liste { padding: 0; }
+  .tafel-liste > .tafel-kopf { padding: 16px 16px 4px; }
+  .listen-zeile { padding: 12px 16px; gap: 12px; }
+  /* Zeile mit Zustand: Die Pille rutscht unter den Text, der Pfeil bleibt rechts in der Mitte. */
+  .listen-zeile:has(.zeile-ende > .pille) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "symbol haupt pfeil" "symbol ende pfeil";
+    column-gap: 12px; row-gap: 6px;
+  }
+  .listen-zeile:has(.zeile-ende > .pille) > .symbol-kachel { grid-area: symbol; align-self: start; }
+  .listen-zeile:has(.zeile-ende > .pille) > .zeile-haupt { grid-area: haupt; }
+  .listen-zeile:has(.zeile-ende > .pille) > .zeile-ende { display: contents; }
+  .listen-zeile .zeile-ende > .pille { grid-area: ende; justify-self: start; }
+  .listen-zeile .zeile-ende > .pfeil { grid-area: pfeil; }
+  .werkzeug > summary { padding: 10px 16px; gap: 12px; }
+  .werkzeug-inhalt { padding: 4px 16px 18px; }
+  .sperre-kopf, .aktions-liste .listen-zeile, .aktions-hinweis { padding-left: 20px; padding-right: 20px; }
+  /* Kopf eines Geräts: Symbol und Name in einer Zeile, der Zustand darunter. */
+  .seitenkopf.mit-symbol { flex-wrap: wrap; }
+  .seitenkopf.mit-symbol > .seitenkopf-text { flex: 1 1 0; }
+  .seitenkopf.mit-symbol > .seitenkopf-aktionen { flex: 1 1 100%; margin-left: 0; }
+  /* Ziele zum Antippen: mindestens 36 Pixel hoch. */
+  .zurueck, .tafel-verweis, .link-knopf, .status-pille { min-height: 36px; }
+  .regel-check { min-height: 36px; align-items: center; }
+  .regel-check > input { margin-top: 0; }
+  .geraet-knoepfe .icon-btn { width: 36px; height: 36px; }
+  .split-menue { width: min(320px, calc(100vw - 2 * var(--rand))); }
+  .tafel-kopf { flex-wrap: wrap; }
+  .wf-table-frame { margin: 0 -16px; }
+  /* Schmal: Eingabe über die ganze Breite, der Knopf rechtsbündig darunter. */
+  .wf-input-wrap, .wf-password-row input { flex: 1 1 100%; }
+  .wf-url-row > .btn, .wf-url-row > .split, .wf-password-row > .btn { margin-left: auto; }
+  .feldzeile > .field, .feldzeile > .field-schmal { flex: 1 1 100%; }
+  .feldzeile > .btn { min-height: 42px; }
+  .feldzeile > .icon-btn { width: 42px; height: 42px; }
+  .art-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verlauf-meiste li { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 6px 12px; }
+  .verlauf-meiste .verlauf-balken { grid-column: 1 / -1; grid-row: 2; }
+  .verlauf-kopf { flex-wrap: wrap; gap: 0 12px; }
+  .verlauf-auf { flex-basis: 14rem; }
+  .verlauf-kopf > .pille { margin: 0 0 10px calc(3.2em + 58px); }
+  .verlauf-kopf > .verlauf-sperren { width: 36px; padding: 0; justify-content: center; }
+  .verlauf-mehr { padding-left: 0; }
+  .verlauf-leiste select { flex: 1 1 100%; }
+  .pause-dauern { grid-template-columns: minmax(0, 1fr); }
+  /* Sperrliste: je Sperre links der Name mit Hinweisen, rechts die Sperrart. Aufheben steht in „Sperre verwalten“. */
+  .wf-table thead { display: none; }
+  .wf-table, .wf-table tbody { display: block; width: 100%; }
+  .wf-table tr { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  .wf-table th[scope="row"], .wf-table td { display: block; padding: 0; border: 0; }
+  .wf-table tr > :first-child { flex: 1; min-width: 0; padding-left: 0; }
+  .wf-table tr > :last-child { padding-right: 0; }
+  .wf-table tr.regel-zeile > td:last-child { display: none; }
+  .wf-domain { min-height: 36px; }
+  /* iPhone vergrößert Felder unter 16 px beim Antippen. */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; min-height: 44px; }
+  .btn { min-height: 42px; }
+  .btn-small { min-height: 36px; }
+  .toast { bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 12px); }
+  /* Fenster kommen von unten. */
+  dialog.sheet, dialog.sheet-schmal {
+    width: 100vw; max-width: 100vw; max-height: calc(100dvh - 32px); margin: auto 0 0;
+    border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-head { padding: 16px 12px 0 20px; }
+  .sheet-body { padding: 14px 20px 24px; }
+}
+
+@media (max-width: 419px) {
+  .wortmarke { display: none; }
+  /* Ganz schmal: die Pille zeigt nur die Farbe; der Satz steht im Titel und für Vorleseprogramme. */
+  .status-pille { padding: 0 11px; }
+  .status-pille .licht-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ---------------------------------------------- Bewegung und Kontrast -- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  .notice::before, .licht, .wert-punkt::before, .pille::before { forced-color-adjust: none; background: CanvasText; }
+  .reiter-link[aria-current="page"], .tab-link[aria-current="page"] { outline: 1px solid CanvasText; }
+  .btn, .status-pille, .pille, .chip { border: 1px solid ButtonText; }
+  dialog.sheet, .split-menue, .toast { border: 1px solid CanvasText; }
+  .art-option:has(input:checked), .wf-optionen[aria-expanded="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .verlauf-balken > span { forced-color-adjust: none; background: Highlight; }
+  .symbol-kachel { border: 1px solid CanvasText; }
+  .logo-kachel { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+}

@@ -1,0 +1,39 @@
+# Programme & Build
+/sainfra
+/sainfra.exe
+/sainfra-ci.exe
+browser-ergebnisse/
+node_modules/
+dist/
+programme/
+
+# Logs
+sainfra.log*
+*.log
+
+# Zugangs-/Startwerte
+/.env
+.env
+
+# Laufzeit- und PERSÖNLICHE Daten – niemals ins Repository committen!
+# (Schlüssel, Passwort, Geräte, Verlauf)
+sainfra-daten/
+daten/
+sainfra.json
+riegel-daten/
+Riegel-Sicherung-*/
+/umzug/
+verlauf/
+
+# Fotos, etwa vom Router-Typenschild mit Passwörtern
+*.heic
+*.HEIC
+
+# Lokale HTTPS- und Katalog-Vertrauensdateien
+zertifikate/
+*katalog-privat*
+*kopplung*.json
+browser-agent.json*
+
+# Python-Zwischenstände
+__pycache__/

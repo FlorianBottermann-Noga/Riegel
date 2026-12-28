@@ -1,0 +1,321 @@
+name: Riegel CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualitaet:
+    name: Format und Syntax
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Go-Formatierung
+        run: |
+          diff="$(gofmt -l .)"
+          if [ -n "$diff" ]; then
+            gofmt -d .
+            exit 1
+          fi
+      - name: JavaScript-Syntax
+        run: |
+          for file in web/*.js browser/*.js browser/*.mjs werkzeuge/*.mjs; do node --check "$file"; done
+      - name: Python- und Shell-Syntax
+        run: |
+          python -c "import ast, pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('werkzeuge').rglob('*.py')]"
+          sh -n build.sh
+          sh -n linux/riegel-installieren.sh
+          sh -n installieren.sh
+          shellcheck -s sh linux/riegel-installieren.sh installieren.sh
+          shellcheck werkzeuge/linux-installer-test.sh werkzeuge/befehl-test.sh
+          # „irm | iex“ und Windows PowerShell 5.1 lesen das Skript nur als reines ASCII überall gleich.
+          if LC_ALL=C grep -n '[^ -~]' <(tr -d '\r' < installieren.ps1); then echo "::error::installieren.ps1 muss reines ASCII sein."; exit 1; fi
+      - name: Abhaengigkeiten pruefen
+        run: go mod verify
+      - name: Bekannte Sicherheitslücken in Go und den Bausteinen
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          "$(go env GOPATH)/bin/govulncheck" ./...
+          GOOS=windows "$(go env GOPATH)/bin/govulncheck" ./...
+
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Statische Pruefung
+        run: go vet ./...
+      - name: Tests mit Race Detector
+        run: go test -race -count=1 -timeout=10m ./...
+      - name: Nativen Build starten und pruefen
+        shell: bash
+        run: |
+          go build -trimpath -ldflags="-X main.buildCommit=$GITHUB_SHA -X main.buildTime=$(git show -s --format=%cI HEAD) -X main.buildState=sauber" -o sainfra-ci.exe .
+          python werkzeuge/smoke-test.py --binary ./sainfra-ci.exe --commit "$GITHUB_SHA"
+      - name: Windows-Dateisperren und NRPT-Skript pruefen
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($datei in @('nrpt_apply.ps1', 'installieren.ps1', 'windows/riegel-installieren.ps1', 'werkzeuge/windows-installer-test.ps1', 'werkzeuge/befehl-test.ps1')) {
+            $parseTokens = $null
+            $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $datei), [ref]$parseTokens, [ref]$parseErrors)
+            if ($parseErrors.Count -gt 0) {
+              $parseErrors | ForEach-Object { Write-Host ("{0}:{1}: {2}" -f $datei, $_.Extent.StartLineNumber, $_.Message) }
+              exit 1
+            }
+          }
+          # Windows PowerShell 5.1 liest Skriptdateien ohne BOM nicht als UTF-8.
+          foreach ($datei in @('windows/riegel-installieren.ps1', 'werkzeuge/windows-installer-test.ps1', 'werkzeuge/befehl-test.ps1')) {
+            $kopf = [IO.File]::ReadAllBytes((Resolve-Path $datei))[0..2]
+            if (($kopf -join ',') -ne '239,187,191') { throw "$datei braucht UTF-8 mit BOM" }
+          }
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command @'
+            foreach ($datei in @('installieren.ps1', 'windows/riegel-installieren.ps1', 'werkzeuge/windows-installer-test.ps1', 'werkzeuge/befehl-test.ps1')) {
+              $t = $null; $e = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $datei), [ref]$t, [ref]$e)
+              if ($e.Count -gt 0) { $e | ForEach-Object { Write-Host ('5.1 {0}:{1}: {2}' -f $datei, $_.Extent.StartLineNumber, $_.Message) }; exit 1 }
+            }
+          '@
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          # Die Startdatei zum Doppelklicken braucht Windows-Zeilenenden.
+          if (-not ([IO.File]::ReadAllText((Resolve-Path 'windows/Riegel installieren.cmd'))).Contains("`r`n")) { throw 'Riegel installieren.cmd braucht CRLF' }
+
+  windows_installer:
+    name: Windows-Installer (Neuinstallation, Aktualisierung, Entfernen)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # Das ältere Paket ist derselbe Quellstand mit anderer Kennung; der Installer vergleicht nur den Commit.
+      ALT_COMMIT: '1111111111111111111111111111111111111111'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Zwei Versionen bauen
+        shell: bash
+        run: |
+          go build -trimpath -ldflags="-X main.buildCommit=$ALT_COMMIT -X main.buildState=sauber" -o sainfra-alt.exe .
+          go build -trimpath -ldflags="-X main.buildCommit=$GITHUB_SHA -X main.buildTime=$(git show -s --format=%cI HEAD) -X main.buildState=sauber" -o sainfra-neu.exe .
+          go build -trimpath -ldflags="-s -w -H=windowsgui" -o Riegel-neu.exe ./infobereich
+      - name: Neuinstallation, Rückweg, Zurück, Umzug und Entfernen prüfen
+        shell: pwsh
+        run: |
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File werkzeuge/windows-installer-test.ps1 `
+            -AltExe (Resolve-Path sainfra-alt.exe) -NeuExe (Resolve-Path sainfra-neu.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) `
+            -AltCommit $env:ALT_COMMIT -NeuCommit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Installation mit einem Befehl prüfen
+        shell: pwsh
+        run: |
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File werkzeuge/befehl-test.ps1 `
+            -Exe (Resolve-Path sainfra-neu.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) -Commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: umzug-windows
+          path: umzug/
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  linux_installer:
+    name: Linux-Installer (Neuinstallation, Aktualisierung, Entfernen)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Zwei Pakete bauen
+        run: |
+          # Das ältere Paket ist derselbe Quellstand mit anderer Kennung; der Installer vergleicht nur den Commit.
+          for p in alt neu; do
+            mkdir -p "paket-$p"
+            cp linux/riegel-installieren.sh "paket-$p/"
+            cp web/icon.svg "paket-$p/riegel.svg"
+          done
+          go build -trimpath -ldflags="-X main.buildCommit=1111111111111111111111111111111111111111 -X main.buildState=sauber" -o paket-alt/sainfra .
+          go build -trimpath -ldflags="-X main.buildCommit=$GITHUB_SHA -X main.buildTime=$(git show -s --format=%cI HEAD) -X main.buildState=sauber" -o paket-neu/sainfra .
+      - name: Neuinstallation, Rückweg, Zurück, Umzug und Entfernen prüfen
+        run: werkzeuge/linux-installer-test.sh paket-alt paket-neu 1111111111111111111111111111111111111111 "$GITHUB_SHA"
+      - name: Installation mit einem Befehl prüfen
+        run: werkzeuge/befehl-test.sh paket-neu "$GITHUB_SHA"
+      # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: umzug-linux
+          path: umzug/
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  umzug:
+    name: Umzug (${{ matrix.name }})
+    needs: [windows_installer, linux_installer]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows nach Linux, os: ubuntu-24.04, von: windows }
+          - { name: Linux nach Windows, os: windows-latest, von: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read # Sicherung aus demselben Lauf laden
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Sicherung vom anderen System laden
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VON: ${{ matrix.von }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "umzug-$VON" --dir umzug-von
+      - name: Riegel bauen
+        shell: bash
+        run: |
+          mkdir paket
+          cp linux/riegel-installieren.sh paket/
+          cp web/icon.svg paket/riegel.svg
+          go build -trimpath -ldflags="-X main.buildCommit=$GITHUB_SHA -X main.buildState=sauber" -o paket/ .
+          if [ "$RUNNER_OS" = Windows ]; then go build -trimpath -ldflags="-s -w -H=windowsgui" -o Riegel-neu.exe ./infobereich; fi
+      - name: Unter Linux übernehmen
+        if: runner.os == 'Linux'
+        run: UMZUG_VON="$PWD/umzug-von" werkzeuge/linux-installer-test.sh paket paket "$GITHUB_SHA" "$GITHUB_SHA"
+      - name: Unter Windows übernehmen
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File werkzeuge/windows-installer-test.ps1 `
+            -AltExe (Resolve-Path paket/sainfra.exe) -NeuExe (Resolve-Path paket/sainfra.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) `
+            -AltCommit $env:GITHUB_SHA -NeuCommit $env:GITHUB_SHA -UmzugVon (Resolve-Path umzug-von)
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+  browser:
+    name: Browser und mobile Bedienung
+    # Playwright 1.60 bringt Chromium nicht für Ubuntu 26.04 mit (ubuntu-latest seit 19.10.2026).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+      - name: Browser-Pruefung vorbereiten
+        run: |
+          go build -o sainfra-ci.exe .
+          npm install --no-save --ignore-scripts playwright@1.60.0
+          npx playwright install --with-deps chromium
+      - name: Matcher mit 100000 und 1000000 Zielen messen
+        run: SAINFRA_LASTTEST=1 go test -run TestPolicyLastprofil -count=1 -v -timeout=5m ./...
+      - name: Webfilter im Browser pruefen
+        run: |
+          node werkzeuge/browser-test.mjs
+          node werkzeuge/browser-extension-test.mjs
+          node werkzeuge/lokal-browser-test.mjs
+          node werkzeuge/lokal-start-browser-test.mjs
+          node werkzeuge/app-sperre-browser-test.mjs
+          node werkzeuge/verlauf-browser-test.mjs
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: browser-ergebnisse-${{ github.sha }}-${{ github.run_attempt }}
+          path: browser-ergebnisse/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  pakete:
+    name: Pakete mit Herkunft
+    needs: [qualitaet, tests, windows_installer, linux_installer, umzug, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: Programme fuer sieben Plattformen bauen
+        env:
+          BUILD_COMMIT: ${{ github.sha }}
+          BUILD_STATE: sauber
+        run: ./build.sh
+      - name: Pakete und Pruefsummen erstellen
+        run: |
+          mkdir -p dist/pakete
+          python werkzeuge/pakete.py
+          cd dist/pakete
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: riegel-pakete-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/pakete/
+          if-no-files-found: error
+          retention-days: 30
+      # Einzeldownload für Windows-Rechner.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: riegel-windows-x64-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            dist/pakete/Riegel-*-Windows.zip
+            dist/pakete/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+      # Einzeldownload für Linux-Rechner mit Intel oder AMD.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: riegel-linux-x64-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            dist/pakete/Riegel-*-Linux.tar.gz
+            dist/pakete/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,4594 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "research_seed_catalog",
+  "created_at": "2026-10-05",
+  "status": "development_review_required",
+  "auto_import_into_riegel": false,
+  "summary": {
+    "service_records": 181,
+    "evidence_backed_records": 173,
+    "pending_records": 8,
+    "unique_seed_domains": 213
+  },
+  "limitations": [
+    "Homepage domains are seeds, not complete API/CDN or regional inventories.",
+    "No DNS, browser or packet-trace effectiveness test has been performed.",
+    "Category membership is a proposed product taxonomy, not a legal or moral classification.",
+    "All records require review before activation. Pending evidence must not be promoted automatically.",
+    "Do not infer brand TLD variants or block shared hosting/CDN apexes from brand names."
+  ],
+  "evidence_legend": {
+    "publisher_page": "Publisher page or official search result retrieved in this research; not a network test.",
+    "maintainer_catalog": "Domain found in a retrieved third-party maintained catalogue; not operator verification.",
+    "existing_repository": "Own entry of the Riegel project; not checked against another source.",
+    "verification_pending": "Retrieval failed or evidence insufficient; candidate only."
+  },
+  "source_note": "Factual service names and selected domain seeds with provenance; full third-party rule collections are not redistributed here. Upstream licensing must be reviewed before copying full catalogues.",
+  "upstream_adguard_commit": "e6f17064f5d70195833348771c356faaaff5d658",
+  "categories": [
+    {
+      "id": "adult",
+      "name": "Pornografie und Erwachsenenangebote",
+      "description": "Gepflegter Adult-Feed plus überprüfte Dienste; keine Gleichsetzung mit Sexualaufklärung.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "adult_creators",
+      "name": "Creatorplattformen mit Erwachsenenangeboten",
+      "description": "Separat wählbar; gemischtes Angebot, deshalb nicht automatisch reine Pornografiekategorie.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "gambling",
+      "name": "Sportwetten Casino und Poker",
+      "description": "Gambling-Feed plus benannte Dienste; Einordnung bedeutet keine Aussage über deren rechtliche Zulässigkeit.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "lottery",
+      "name": "Lotterien",
+      "description": "Gesondert wählbar; im Profil Glücksspiel vollständig einschließen.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "social_casino",
+      "name": "Casinospiele ohne klassischen Geldeinsatz",
+      "description": "Eigene Untergruppe wegen abweichendem Geschäftsmodell und möglicher In-App-Käufe.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "giftcards",
+      "name": "Gutscheine Guthaben und Aufladungen",
+      "description": "Kern von Konsum; umfasst Dundle und vergleichbare Händler.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "digital_stores",
+      "name": "Digitale Spielekäufe und Keys",
+      "description": "Ergänzt Gutscheinhändler; überschneidet sich mit Gaming.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "deals",
+      "name": "Deals Cashback und Preisvergleich",
+      "description": "Kaufanreize und Preisvergleich; zusätzliche bewusste Auswahl.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping und Marktplätze",
+      "description": "DE-Schwerpunkt plus internationale Plattformen; keine Zahlungsdienste pauschal sperren.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "recommerce",
+      "name": "Secondhand und Wiederverkauf",
+      "description": "Optional; eine Sperre kann auch Verkauf und Einnahmen verhindern.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "delivery",
+      "name": "Lieferdienste",
+      "description": "Optionales Konsummodul; Versorgung und gemeinsame Nutzung berücksichtigen.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "social",
+      "name": "Soziale Netzwerke und Communities",
+      "description": "Dienstekatalog plus optionaler Feed; föderierte Dienste sind nie mit einer zentralen Domain vollständig erfasst.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "mixed_adult",
+      "name": "Gemischte Inhalte",
+      "description": "Zusatz zu strengeren Schutzprofilen; kein pauschales Urteil über sämtliche Inhalte einer Plattform.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "video",
+      "name": "Video und Streaming",
+      "description": "Separates Fokusmodul; betrifft auch Lerninhalte und Mediathekzugänge des jeweiligen Dienstes.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "audio",
+      "name": "Musik und Audio",
+      "description": "Separates Fokusmodul; nicht pauschal mit Video koppeln.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "gaming",
+      "name": "Spiele und Spieleplattformen",
+      "description": "App-/Dienstekatalog; DNS verhindert weder Offline-Spiel noch jede laufende Verbindung.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "messaging",
+      "name": "Messenger und Chat",
+      "description": "Nur ausdrücklich auswählen; Kommunikationsmöglichkeiten können beeinträchtigt werden.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "dating",
+      "name": "Dating",
+      "description": "Eigenständige Kategorie; nicht mit Pornografie gleichsetzen.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "security",
+      "name": "Malware Phishing und Betrug",
+      "description": "Dynamischer Sicherheitsfeed, keine statische Liste bekannter Schadseiten in diesem Dokument.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "bypass",
+      "name": "Bekannte Filterumgehungsdienste",
+      "description": "Optionales Modul für DoH-/Proxy-/VPN-Endpunkte; ersetzt keine Endgeräte- oder Firewallkontrolle.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    },
+    {
+      "id": "harmful",
+      "name": "Hass Gewalt und gefährdende Inhalte",
+      "description": "Erst nach Qualitätsprüfung geeigneter Kategorienfeeds ausrollen; Hilfs- und Informationsangebote ausnehmen.",
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "include_subdomains": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "konsum_kern",
+      "name": "Konsum Kern",
+      "category_ids": [
+        "giftcards",
+        "digital_stores",
+        "deals"
+      ],
+      "optional_category_ids": [
+        "shopping",
+        "recommerce",
+        "delivery"
+      ],
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "default_enabled": false
+    },
+    {
+      "id": "konsum_umfassend",
+      "name": "Konsum umfassend",
+      "category_ids": [
+        "giftcards",
+        "digital_stores",
+        "deals",
+        "shopping"
+      ],
+      "optional_category_ids": [
+        "recommerce",
+        "delivery"
+      ],
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "default_enabled": false
+    },
+    {
+      "id": "jugendschutz_basis",
+      "name": "Jugendschutz Basis",
+      "category_ids": [
+        "adult",
+        "gambling",
+        "lottery",
+        "security"
+      ],
+      "features": [
+        "google_safesearch",
+        "bing_safesearch",
+        "youtube_restricted"
+      ],
+      "optional_category_ids": [
+        "adult_creators",
+        "mixed_adult",
+        "bypass",
+        "harmful"
+      ],
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "default_enabled": false
+    },
+    {
+      "id": "fokus",
+      "name": "Fokus",
+      "category_ids": [
+        "social",
+        "video",
+        "gaming"
+      ],
+      "optional_category_ids": [
+        "audio",
+        "messaging",
+        "shopping"
+      ],
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "default_enabled": false
+    }
+  ],
+  "services": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "instagram.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/instagram.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 72
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "tiktok.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/tiktok.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 37
+    },
+    {
+      "id": "twitter",
+      "name": "X (formerly Twitter)",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/twitter.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 23
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "snapchat.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/snapchat.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "facebook.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/facebook.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 443
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "reddit.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/reddit.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 5
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "pinterest.com",
+        "pinterest.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/pinterest.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 49
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "bsky.app",
+        "bsky.social"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/bluesky.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "linkedin.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/linkedin.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 16
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "mastodon.social",
+        "mastodon.online"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/mastodon.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 99
+    },
+    {
+      "id": "tumblr",
+      "name": "Tumblr",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "tumblr.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/tumblr.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "9gag",
+      "name": "9GAG",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "9gag.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/9gag.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "4chan",
+      "name": "4chan",
+      "category_ids": [
+        "mixed_adult"
+      ],
+      "seed_domains": [
+        "4chan.org",
+        "4channel.org"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/4chan.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "imgur",
+      "name": "Imgur",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "imgur.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/imgur.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/youtube.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 176
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "twitch.tv"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/twitch.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "netflix.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/netflix.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 25
+    },
+    {
+      "id": "disneyplus",
+      "name": "Disney+",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "disneyplus.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/disneyplus.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 8
+    },
+    {
+      "id": "amazon_streaming",
+      "name": "Amazon Streaming",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "primevideo.com",
+        "amazonvideo.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/amazon_streaming.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 29
+    },
+    {
+      "id": "apple_streaming",
+      "name": "Apple Streaming",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "tv.apple.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/apple_streaming.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 18
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "crunchyroll.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/crunchyroll.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "dailymotion.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/dailymotion.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "vimeo.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/vimeo.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 17
+    },
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "bilibili.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/bilibili.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 46
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "hulu.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/hulu.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "hbomax",
+      "name": "HBO Max",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "hbomax.com",
+        "hbo.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/hbomax.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 13
+    },
+    {
+      "id": "paramountplus",
+      "name": "Paramount Plus",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "paramountplus.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/paramountplus.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "pluto_tv",
+      "name": "Pluto TV",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "pluto.tv"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/pluto_tv.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "plex.tv"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/plex.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "odysee",
+      "name": "Odysee",
+      "category_ids": [
+        "video"
+      ],
+      "seed_domains": [
+        "odysee.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/odysee.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "category_ids": [
+        "audio"
+      ],
+      "seed_domains": [
+        "spotify.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/spotify.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 20
+    },
+    {
+      "id": "deezer",
+      "name": "Deezer",
+      "category_ids": [
+        "audio"
+      ],
+      "seed_domains": [
+        "deezer.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/deezer.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "category_ids": [
+        "audio"
+      ],
+      "seed_domains": [
+        "soundcloud.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/soundcloud.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "tidal",
+      "name": "Tidal",
+      "category_ids": [
+        "audio"
+      ],
+      "seed_domains": [
+        "tidal.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/tidal.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "iheartradio",
+      "name": "iHeartRadio",
+      "category_ids": [
+        "audio"
+      ],
+      "seed_domains": [
+        "iheart.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/iheartradio.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 11
+    },
+    {
+      "id": "temu",
+      "name": "Temu",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "temu.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/temu.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "shein",
+      "name": "Shein",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "shein.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/shein.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "aliexpress",
+      "name": "AliExpress",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "aliexpress.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/aliexpress.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "ebay.de",
+        "ebay.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/ebay.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 320
+    },
+    {
+      "id": "lazada",
+      "name": "Lazada",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "lazada.com",
+        "lazada.co.id"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/lazada.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 9
+    },
+    {
+      "id": "shopee",
+      "name": "Shopee",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "shopee.com",
+        "shopee.sg"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/shopee.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 20
+    },
+    {
+      "id": "mercado_libre",
+      "name": "Mercado Libre",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "mercadolibre.com",
+        "mercadolibre.com.ar"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/mercado_libre.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 20
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "whatsapp.com",
+        "whatsapp.net",
+        "wa.me"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/whatsapp.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 11
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "discord.com",
+        "discord.gg"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/discord.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 27
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram (Web)",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "telegram.org",
+        "t.me"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/telegram.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 17
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "signal.org"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/signal.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "viber",
+      "name": "Viber",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "viber.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/viber.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "line",
+      "name": "LINE",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "line.me"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/line.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 18
+    },
+    {
+      "id": "wechat",
+      "name": "WeChat",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "wechat.com",
+        "weixin.qq.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/wechat.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 5
+    },
+    {
+      "id": "kakaotalk",
+      "name": "KakaoTalk",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "kakao.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/kakaotalk.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "kik",
+      "name": "Kik",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "kik.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/kik.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "wizz",
+      "name": "Wizz",
+      "category_ids": [
+        "messaging"
+      ],
+      "seed_domains": [
+        "wizzapp.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/wizz.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "roblox.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/roblox.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 13
+    },
+    {
+      "id": "epic_games",
+      "name": "Epic Games",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "epicgames.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/epic_games.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 7
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "steampowered.com",
+        "steamcommunity.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/steam.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 35
+    },
+    {
+      "id": "battle_net",
+      "name": "Battle.net",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "battle.net"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/battle_net.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "blizzard_entertainment",
+      "name": "Blizzard Entertainment",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "blizzard.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/blizzard_entertainment.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 9
+    },
+    {
+      "id": "electronic_arts",
+      "name": "Electronic Arts",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "ea.com",
+        "easports.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/electronic_arts.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "riot_games",
+      "name": "Riot Games",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "riotgames.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/riot_games.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "leagueoflegends",
+      "name": "League of Legends",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "leagueoflegends.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/leagueoflegends.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 5
+    },
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "playvalorant.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/valorant.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "minecraft.net"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/minecraft.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "nintendo.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/nintendo.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 17
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "playstation.com",
+        "playstation.net"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/playstation.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 8
+    },
+    {
+      "id": "xboxlive",
+      "name": "Xbox Live",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "xboxlive.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/xboxlive.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 8
+    },
+    {
+      "id": "rockstar_games",
+      "name": "Rockstar Games",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "rockstargames.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/rockstar_games.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "ubisoft.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/ubisoft.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "wargaming",
+      "name": "Wargaming",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "wargaming.net"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/wargaming.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 8
+    },
+    {
+      "id": "gog",
+      "name": "GOG",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "gog.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/gog.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "tinder",
+      "name": "Tinder",
+      "category_ids": [
+        "dating"
+      ],
+      "seed_domains": [
+        "tinder.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/tinder.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 3
+    },
+    {
+      "id": "grindr",
+      "name": "Grindr",
+      "category_ids": [
+        "dating"
+      ],
+      "seed_domains": [
+        "grindr.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/grindr.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 2
+    },
+    {
+      "id": "plenty_of_fish",
+      "name": "Plenty of Fish",
+      "category_ids": [
+        "dating"
+      ],
+      "seed_domains": [
+        "pof.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/plenty_of_fish.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "onlyfans",
+      "name": "OnlyFans",
+      "category_ids": [
+        "adult_creators"
+      ],
+      "seed_domains": [
+        "onlyfans.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/onlyfans.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 1
+    },
+    {
+      "id": "betano",
+      "name": "Betano",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "betano.de",
+        "betano.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/betano.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 7
+    },
+    {
+      "id": "betfair",
+      "name": "Betfair",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "betfair.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/betfair.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 6
+    },
+    {
+      "id": "betway",
+      "name": "Betway",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "betway.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/betway.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 16
+    },
+    {
+      "id": "blaze",
+      "name": "Blaze",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "blaze.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/blaze.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 4
+    },
+    {
+      "id": "fdj_united",
+      "name": "FDJ United",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "fdj.fr"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/fdj_united.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation",
+      "upstream_rule_count": 28
+    },
+    {
+      "id": "dundle_com",
+      "name": "Dundle",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "dundle.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://dundle.com/de/geschenkkarten/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "recharge_com",
+      "name": "Recharge",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "recharge.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.recharge.com/de/de"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "guthaben_de",
+      "name": "Guthaben de",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "guthaben.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.guthaben.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "startselect_com",
+      "name": "Startselect",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "startselect.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://startselect.com/de-de/gutscheine/startselect-geschenkkarten"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "eneba_com",
+      "name": "Eneba",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "eneba.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.eneba.com/de/promo/eneba-gift-cards"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "kinguin_net",
+      "name": "Kinguin",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "kinguin.net"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.kinguin.net/campaign/in-game-items"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "g2a_com",
+      "name": "G2A",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "g2a.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.g2a.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "gamivo_com",
+      "name": "GAMIVO",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "gamivo.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.gamivo.com/de/store/gift-cards"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "mmoga_de",
+      "name": "MMOGA",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "mmoga.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.mmoga.de/Gamecards/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "seagm_com",
+      "name": "SEAGM",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "seagm.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.seagm.com/de-de"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "offgamers_com",
+      "name": "OffGamers",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "offgamers.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.offgamers.com/product/offgamers-gift-cards"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "mtcgame_com",
+      "name": "MTCGAME",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "mtcgame.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.mtcgame.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "coinsbee_com",
+      "name": "Coinsbee",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "coinsbee.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.coinsbee.com/en/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "bitrefill_com",
+      "name": "Bitrefill",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "bitrefill.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.bitrefill.com/de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "aufladenkarte_de",
+      "name": "Aufladenkarte de",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "aufladenkarte.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://aufladenkarte.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "geschenkkarten_de",
+      "name": "Geschenkkarten de",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "geschenkkarten.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.geschenkkarten.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "wunschgutschein_de",
+      "name": "Wunschgutschein",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "wunschgutschein.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.wunschgutschein.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "geschenkkartenwelt_de",
+      "name": "Geschenkkartenwelt",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "geschenkkartenwelt.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.geschenkkartenwelt.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "loaded_com",
+      "name": "Loaded vormals CDKeys",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "loaded.com",
+        "cdkeys.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.loaded.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "instant_gaming_com",
+      "name": "Instant Gaming",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "instant-gaming.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.instant-gaming.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "fanatical_com",
+      "name": "Fanatical",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "fanatical.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.fanatical.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "greenmangaming_com",
+      "name": "Green Man Gaming",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "greenmangaming.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.greenmangaming.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "shoop_de",
+      "name": "Shoop",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "shoop.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.shoop.de/was-ist-cashback"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "dealdoktor_de",
+      "name": "DealDoktor",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "dealdoktor.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.dealdoktor.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "sparwelt_de",
+      "name": "Sparwelt",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "sparwelt.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.sparwelt.de/gutscheine"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "topcashback_de",
+      "name": "TopCashback",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "topcashback.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.topcashback.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "payback_de",
+      "name": "PAYBACK",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "payback.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.payback.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "groupon_de",
+      "name": "Groupon",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "groupon.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.groupon.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "idealo_de",
+      "name": "idealo",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "idealo.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.idealo.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "geizhals_de",
+      "name": "Geizhals",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "geizhals.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://geizhals.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "amazon_de",
+      "name": "Amazon Einkauf",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "amazon.de",
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.nl"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/AdguardTeam/HostlistsRegistry/blob/e6f17064f5d70195833348771c356faaaff5d658/services/amazon.yml"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "otto_de",
+      "name": "OTTO",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "otto.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.otto.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "zalando_de",
+      "name": "Zalando",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "zalando.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.zalando.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "aboutyou_de",
+      "name": "About You",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "aboutyou.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.aboutyou.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "bonprix_de",
+      "name": "bonprix",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "bonprix.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.bonprix.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "hm_com",
+      "name": "H und M",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "hm.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.hm.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "zara_com",
+      "name": "Zara",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "zara.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.zara.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "asos_com",
+      "name": "ASOS",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "asos.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.asos.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "etsy_com",
+      "name": "Etsy",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "etsy.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.etsy.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "kaufland_de",
+      "name": "Kaufland Marktplatz",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "kaufland.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.kaufland.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "saturn_de",
+      "name": "Saturn",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "saturn.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.saturn.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "notebooksbilliger_de",
+      "name": "notebooksbilliger",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "notebooksbilliger.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.notebooksbilliger.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "cyberport_de",
+      "name": "Cyberport",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "cyberport.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.cyberport.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "coolblue_de",
+      "name": "Coolblue",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "coolblue.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.coolblue.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "galaxus_de",
+      "name": "Galaxus",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "galaxus.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.galaxus.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "alternate_de",
+      "name": "Alternate",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "alternate.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.alternate.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "douglas_de",
+      "name": "Douglas",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "douglas.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.douglas.de/de"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "ikea_com",
+      "name": "IKEA",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "ikea.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.ikea.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "westwing_de",
+      "name": "Westwing",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "westwing.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.westwing.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "vinted_de",
+      "name": "Vinted",
+      "category_ids": [
+        "recommerce"
+      ],
+      "seed_domains": [
+        "vinted.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.vinted.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "kleinanzeigen_de",
+      "name": "Kleinanzeigen",
+      "category_ids": [
+        "recommerce"
+      ],
+      "seed_domains": [
+        "kleinanzeigen.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.kleinanzeigen.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "rebuy_de",
+      "name": "rebuy",
+      "category_ids": [
+        "recommerce"
+      ],
+      "seed_domains": [
+        "rebuy.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.rebuy.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "momox_de",
+      "name": "momox Ankauf",
+      "category_ids": [
+        "recommerce"
+      ],
+      "seed_domains": [
+        "momox.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.momox.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "backmarket_de",
+      "name": "Back Market",
+      "category_ids": [
+        "recommerce"
+      ],
+      "seed_domains": [
+        "backmarket.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.backmarket.de/de-de"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "lieferando_de",
+      "name": "Lieferando",
+      "category_ids": [
+        "delivery"
+      ],
+      "seed_domains": [
+        "lieferando.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.lieferando.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "ubereats_com",
+      "name": "Uber Eats",
+      "category_ids": [
+        "delivery"
+      ],
+      "seed_domains": [
+        "ubereats.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.ubereats.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "wolt_com",
+      "name": "Wolt",
+      "category_ids": [
+        "delivery"
+      ],
+      "seed_domains": [
+        "wolt.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://wolt.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "dominos_de",
+      "name": "Dominos",
+      "category_ids": [
+        "delivery"
+      ],
+      "seed_domains": [
+        "dominos.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.dominos.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "tipico_de",
+      "name": "Tipico",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "tipico.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.tipico.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "bwin_de",
+      "name": "bwin",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "bwin.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.bwin.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "bet365_com",
+      "name": "bet365",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "bet365.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.bet365.com/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "interwetten_de",
+      "name": "Interwetten",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "interwetten.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.interwetten.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "pokerstars_de",
+      "name": "PokerStars",
+      "category_ids": [
+        "gambling"
+      ],
+      "seed_domains": [
+        "pokerstars.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.pokerstars.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "lotto_de",
+      "name": "LOTTO de",
+      "category_ids": [
+        "lottery"
+      ],
+      "seed_domains": [
+        "lotto.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.lotto.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "westlotto_de",
+      "name": "WestLotto",
+      "category_ids": [
+        "lottery"
+      ],
+      "seed_domains": [
+        "westlotto.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.westlotto.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "lotto24_de",
+      "name": "LOTTO24",
+      "category_ids": [
+        "lottery"
+      ],
+      "seed_domains": [
+        "lotto24.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.lotto24.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "tipp24_de",
+      "name": "Tipp24",
+      "category_ids": [
+        "lottery"
+      ],
+      "seed_domains": [
+        "tipp24.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.tipp24.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "jackpot_de",
+      "name": "Jackpot de",
+      "category_ids": [
+        "social_casino"
+      ],
+      "seed_domains": [
+        "jackpot.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.jackpot.de/"
+      ],
+      "evidence": "publisher_page",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; full app/CDN coverage requires separate validation"
+    },
+    {
+      "id": "pornhub_com",
+      "name": "Pornhub",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "pornhub.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/pornhub"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "redtube_com",
+      "name": "RedTube",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "redtube.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/redtube"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "brazzers_com",
+      "name": "Brazzers",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "brazzers.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/brazzers"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "digitalplayground_com",
+      "name": "Digital Playground",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "digitalplayground.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/digitalplayground"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "tube8_com",
+      "name": "Tube8",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "tube8.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/tube8"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "xvideos_com",
+      "name": "XVideos",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "xvideos.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/xvideos"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "xhamster_com",
+      "name": "xHamster",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "xhamster.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/xhamster"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "spankbang_com",
+      "name": "SpankBang",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "spankbang.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/spankbang"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "youjizz_com",
+      "name": "YouJizz",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "youjizz.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/youjizz"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "xnxx_com",
+      "name": "XNXX",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "xnxx.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "youporn_com",
+      "name": "YouPorn",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "youporn.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "porntube_com",
+      "name": "PornTube",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "porntube.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "beeg_com",
+      "name": "Beeg",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "beeg.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "eporner_com",
+      "name": "Eporner",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "eporner.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "chaturbate_com",
+      "name": "Chaturbate",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "chaturbate.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "stripchat_com",
+      "name": "Stripchat",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "stripchat.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "livejasmin_com",
+      "name": "LiveJasmin",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "livejasmin.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "bongacams_com",
+      "name": "BongaCams",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "bongacams.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "cam4_com",
+      "name": "CAM4",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "cam4.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "xcams_com",
+      "name": "XCams",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "xcams.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "myfreecams_com",
+      "name": "MyFreeCams",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "myfreecams.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "realitykings_com",
+      "name": "Reality Kings",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "realitykings.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "naughtyamerica_com",
+      "name": "Naughty America",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "naughtyamerica.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "pornhd_com",
+      "name": "PornHD",
+      "category_ids": [
+        "adult"
+      ],
+      "seed_domains": [
+        "pornhd.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://github.com/v2fly/domain-list-community/blob/master/data/category-porn"
+      ],
+      "evidence": "maintainer_catalog",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Publisher identity and complete app coverage not independently verified; classification from maintainer"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "category_ids": [
+        "social"
+      ],
+      "seed_domains": [
+        "threads.net",
+        "threads.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [],
+      "evidence": "existing_repository",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; own entry of the Riegel project"
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "fortnite.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [],
+      "evidence": "existing_repository",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; own entry of the Riegel project"
+    },
+    {
+      "id": "supercell_spiele",
+      "name": "Supercell Spiele",
+      "category_ids": [
+        "gaming"
+      ],
+      "seed_domains": [
+        "supercell.com",
+        "brawlstarsgame.com",
+        "clashroyaleapp.com",
+        "clashofclans.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [],
+      "evidence": "existing_repository",
+      "verification_date": "2026-10-05",
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Homepage seeds only; own entry of the Riegel project"
+    },
+    {
+      "id": "mydealz_de",
+      "name": "mydealz",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "mydealz.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.mydealz.de/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "igraal_com",
+      "name": "iGraal",
+      "category_ids": [
+        "deals"
+      ],
+      "seed_domains": [
+        "igraal.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.igraal.com/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "guthabenkarte_de",
+      "name": "Guthabenkarte",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "guthabenkarte.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.guthabenkarte.de/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "aufladen_de",
+      "name": "Aufladen de",
+      "category_ids": [
+        "giftcards"
+      ],
+      "seed_domains": [
+        "aufladen.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.aufladen.de/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "mediamarkt_de",
+      "name": "MediaMarkt",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "mediamarkt.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.mediamarkt.de/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "flaconi_de",
+      "name": "flaconi",
+      "category_ids": [
+        "shopping"
+      ],
+      "seed_domains": [
+        "flaconi.de"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.flaconi.de/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "humblebundle_com",
+      "name": "Humble Bundle",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "humblebundle.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.humblebundle.com/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    },
+    {
+      "id": "gamersgate_com",
+      "name": "GamersGate",
+      "category_ids": [
+        "digital_stores"
+      ],
+      "seed_domains": [
+        "gamersgate.com"
+      ],
+      "include_subdomains": true,
+      "protection_modes": [
+        "normal",
+        "key"
+      ],
+      "source_urls": [
+        "https://www.gamersgate.com/"
+      ],
+      "evidence": "verification_pending",
+      "verification_date": null,
+      "network_tested": false,
+      "approved_for_activation": false,
+      "scope": "Fetch failed or returned insufficient evidence; candidate only"
+    }
+  ]
+}

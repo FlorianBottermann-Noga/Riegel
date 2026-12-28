@@ -1,0 +1,135 @@
+name: Riegel veröffentlichen
+# Nur von Hand: Es gibt keine automatischen Release-Tags (AGENTS.md). Legt aus den Paketen eines
+# vollständig grünen Laufs von Riegel CI ein Release an. Nichts wird neu gebaut: Veröffentlicht
+# werden genau die geprüften Dateien. Die Pakete sind nicht code-signiert (docs/entscheidungen.md).
+# Ist das Repository öffentlich, prüft es danach die Installation mit einem Befehl aus dem README
+# auf frischen Rechnern mit Windows und Linux.
+on:
+  workflow_dispatch:
+    inputs:
+      lauf:
+        description: ID eines vollständig grünen Laufs von Riegel CI für den Stand von main
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release aus geprüften Paketen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Lauf prüfen
+        id: lauf
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: ${{ inputs.lauf }}
+        run: |
+          set -euo pipefail
+          case "$LAUF" in ''|*[!0-9]*) echo "::error::Die Lauf-ID besteht nur aus Ziffern."; exit 1 ;; esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LAUF" > lauf.json
+          if [ "$(jq -r .path lauf.json)" != ".github/workflows/ci.yml" ]; then
+            echo "::error::Lauf $LAUF ist kein Lauf von Riegel CI."; exit 1
+          fi
+          if [ "$(jq -r '.status + "/" + .conclusion' lauf.json)" != "completed/success" ]; then
+            echo "::error::Lauf $LAUF ist nicht vollständig grün."; exit 1
+          fi
+          if [ "$(jq -r .head_sha lauf.json)" != "$GITHUB_SHA" ]; then
+            echo "::error::Lauf $LAUF prüfte $(jq -r .head_sha lauf.json), main steht auf $GITHUB_SHA."; exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LAUF/jobs?per_page=50" \
+            --jq '.jobs[] | .name + "=" + (.conclusion // "offen")' | tee jobs.txt
+          if [ "$(wc -l < jobs.txt)" -lt 10 ] || grep -v '=success$' jobs.txt; then
+            echo "::error::Nicht alle Jobs von Lauf $LAUF sind erfolgreich."; exit 1
+          fi
+          echo "versuch=$(jq -r .run_attempt lauf.json)" >> "$GITHUB_OUTPUT"
+          echo "adresse=$(jq -r .html_url lauf.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Geprüfte Pakete laden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: ${{ inputs.lauf }}
+          VERSUCH: ${{ steps.lauf.outputs.versuch }}
+        run: |
+          set -euo pipefail
+          gh run download "$LAUF" --repo "$GITHUB_REPOSITORY" --name "riegel-pakete-$GITHUB_SHA-$VERSUCH" --dir pakete
+          cd pakete
+          sha256sum --check SHA256SUMS
+          test "$(jq -r .commit BUILD-INFO.json)" = "$GITHUB_SHA"
+          test "$(jq -r .arbeitsbaum BUILD-INFO.json)" = sauber
+          test "$(jq -r .version BUILD-INFO.json)" = "$(tr -d '\r\n' < ../VERSION)"
+          ls -l
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADRESSE: ${{ steps.lauf.outputs.adresse }}
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < VERSION)
+          case "$version" in *-*) echo "::error::$version ist keine fertige Version."; exit 1 ;; esac
+          # Ins Release kommen nur die Installer für Windows und Linux. Die Prüfsumme (SHA-256)
+          # zeigt GitHub neben jeder Datei; der Ein-Befehl-Installer prüft sie von dort.
+          windows="pakete/Riegel-$version-Windows.zip"
+          linux="pakete/Riegel-$version-Linux.tar.gz"
+          test -f "$windows" && test -f "$linux"
+          blob="https://github.com/$GITHUB_REPOSITORY/blob/v$version"
+          {
+            echo "Riegel sperrt Websites auf allen deinen Geräten, gesteuert von einem Rechner zu Hause."
+            echo
+            echo "**Windows installieren oder aktualisieren**, in einer PowerShell als Administrator:"
+            echo
+            echo '```powershell'
+            echo "irm https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/installieren.ps1 | iex"
+            echo '```'
+            echo
+            echo "**Linux installieren oder aktualisieren**, im Terminal:"
+            echo
+            echo '```sh'
+            echo "curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/installieren.sh | sudo sh"
+            echo '```'
+            echo
+            echo "[Anleitung]($blob/docs/installation.md) · [Neuerungen]($blob/NEUERUNGEN.md) · [Lizenz: nur nicht-kommerzielle Nutzung]($blob/LICENSE)"
+            echo
+            echo "Geprüft in Riegel CI ([Lauf]($ADRESSE)), Commit \`$GITHUB_SHA\`. Die Prüfsumme steht neben jeder Datei. Die Pakete sind [nicht code-signiert]($blob/docs/entscheidungen.md#keine-code-signatur)."
+          } > notizen.md
+          gh release create "v$version" "$windows" "$linux" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Riegel $version" --notes-file notizen.md
+
+  # Genau die Befehle aus dem README, gegen das echte Release.
+  befehl:
+    name: Installation mit einem Befehl (${{ matrix.os }})
+    needs: release
+    if: ${{ !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          irm "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/installieren.ps1" | iex
+          $stand = & "$env:ProgramFiles\SlowAutomatics Infrastructure\sainfra.exe" version --json | ConvertFrom-Json
+          if ($stand.commit -ne $env:GITHUB_SHA) { throw "Installiert ist $($stand.commit)." }
+          if (-not (Invoke-RestMethod http://127.0.0.1:8053/api/bereit).bereit) { throw 'Der Webfilter ist nicht bereit.' }
+      - name: Linux
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/installieren.sh" | sudo sh
+          test "$(/opt/sainfra/sainfra version --json | jq -r .commit)" = "$GITHUB_SHA"
+          curl -fsS http://127.0.0.1:8053/api/bereit | jq -e .bereit

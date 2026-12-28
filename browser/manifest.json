@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Riegel URL-Schutz",
+  "version": "2.3.1",
+  "description": "Signierte URL- und Pfadregeln für dieses gekoppelte Browserprofil.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9bL80zVoOsJunR3ADS2FEEqZEm3FvU9Fr85DiGxq5slYhY+KV6lmfn0D3QmDBVowPzaqL0IHAWrbgIWzFVLNYLFe6KChB4X5cmpumYXTKDEZsAaA3LdVciTnNLhQeIw4o7yGyiKBGMMIZ/GqvTmvPgqTd8YYDLWPy6MpHk3leqhmHuXFgys9PN7m01IGW1yRlOiVLqZ13kRvomcgyjFKDP//t1fUqu4iF82XVj4aw4tZPHalGQ0/ccC4oAJ1pGLuIgLQG0SrLB1YiV992qEL3zq4vYb84H3HMb3qieZV9Vk591R5mPNI/dSHtiyyjx8AjU+uNJyHi/USRYpNarGwSQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "nativeMessaging",
+    "alarms",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": { "128": "icon.png" },
+  "action": {
+    "default_icon": "icon.png",
+    "default_popup": "popup.html",
+    "default_title": "Riegel URL-Schutz"
+  }
+}

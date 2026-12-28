@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Riegel</title>
+<meta name="description" content="Webfilter für alle Geräte der Familie – zu Hause gesteuert, ohne Cloud.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Riegel">
+<link rel="stylesheet" href="riegel.css">
+<script defer src="app-zugang.js"></script>
+<script defer src="regeln.js"></script>
+<script defer src="erlaubnis.js"></script>
+<script defer src="filter-privat.js"></script>
+<script defer src="rechtliches.js"></script>
+<script defer src="app.js"></script>
+<script defer src="start.js"></script>
+<script defer src="geraete.js"></script>
+<script defer src="verlauf.js"></script>
+</head>
+<body>
+<div id="app"><p class="laden">Riegel wird geladen …</p></div>
+<noscript>Riegel benötigt JavaScript.</noscript>
+
+<!-- Schlüssel abfragen: Eingabe und Knopf in einer Zeile, schließen über das Kreuz -->
+<dialog id="d-entsperren" class="sheet sheet-schmal" aria-labelledby="d-e-titel">
+  <form id="d-e-form" class="sheet-inner" novalidate>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="d-e-titel">Entsperren</h2>
+      <button type="button" class="sheet-close" data-schliessen aria-label="Schließen">×</button>
+    </div>
+    <div class="sheet-body">
+      <p class="klein" id="d-e-unter">Dafür braucht es den Einrichtungsschlüssel.</p>
+      <div class="feldzeile">
+        <div class="field">
+          <label for="d-e-eingabe">Einrichtungsschlüssel</label>
+          <input id="d-e-eingabe" class="schluesselfeld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+        </div>
+        <button type="submit" class="btn btn-primary" id="d-e-knopf">Bestätigen</button>
+      </div>
+      <p class="meldung" id="d-e-meldung" role="alert"></p>
+      <p class="klein"><a href="#/einstellungen/schluessel" data-schliessen>Schlüssel vergessen?</a></p>
+    </div>
+  </form>
+</dialog>
+
+<!-- Rückfrage vor einer Aktion -->
+<dialog id="d-frage" class="sheet sheet-schmal" aria-labelledby="d-f-titel" aria-describedby="d-f-text">
+  <form id="d-f-form" class="sheet-inner" novalidate>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="d-f-titel">Sicher?</h2>
+      <button type="button" class="sheet-close" data-schliessen aria-label="Schließen">×</button>
+    </div>
+    <div class="sheet-body">
+      <p id="d-f-text"></p>
+      <p class="meldung" id="d-f-meldung" role="alert"></p>
+      <div class="aktionen">
+        <button type="button" class="btn btn-quiet" id="d-f-abbrechen" data-schliessen>Abbrechen</button>
+        <button type="submit" class="btn btn-primary" id="d-f-knopf">OK</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Neuer Einrichtungsschlüssel: nur einmal sichtbar, höchstens alle 30 Tage -->
+<dialog id="d-wechsel" class="sheet sheet-schmal" aria-labelledby="d-w-titel">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="d-w-titel">Neuer Einrichtungsschlüssel</h2>
+      <button type="button" class="sheet-close" data-schliessen aria-label="Schließen">×</button>
+    </div>
+    <form id="w-form1" class="sheet-body" novalidate>
+      <p>Der neue Schlüssel erscheint nur einmal. Merke ihn dir gut.</p>
+      <p class="klein">Danach gilt der bisherige nicht mehr. Den nächsten neuen gibt es erst in 30 Tagen.</p>
+      <p class="meldung" id="w-meldung1" role="alert"></p>
+      <div class="aktionen">
+        <button type="button" class="btn btn-quiet" data-schliessen>Abbrechen</button>
+        <button type="submit" class="btn btn-primary" id="w-anzeigen">Schlüssel anzeigen</button>
+      </div>
+    </form>
+    <form id="w-form2" class="sheet-body" hidden novalidate>
+      <p class="klein"><strong>Nur jetzt sichtbar.</strong> Merke ihn dir.</p>
+      <div class="schluessel" id="w-schluessel"></div>
+      <div class="feldzeile">
+        <div class="field">
+          <label for="w-neu">Zur Bestätigung abtippen</label>
+          <input id="w-neu" class="schluesselfeld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+        </div>
+        <button type="submit" class="btn btn-primary">Aktivieren</button>
+      </div>
+      <p class="meldung" id="w-meldung2" role="alert"></p>
+    </form>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+<div id="druck" class="druck" aria-hidden="true"></div>
+</body>
+</html>
