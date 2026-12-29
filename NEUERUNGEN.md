@@ -3,6 +3,7 @@
 ## 5.4.0
 
 - **Sicherung als Datei:** Unter Einstellungen › Sicherung und Umzug lädst du Sperrliste, Passwort, Einrichtungsschlüssel, Geräte, Einstellungen und Verlauf als eine Datei herunter. Sie ist mit deinem Passwort verschlüsselt.
+- **Privatsphäre beim Verlauf:** Einschalten geht nur noch mit der Zusicherung, dass niemand heimlich überwacht wird. Ein schon eingeschalteter Verlauf läuft weiter.
 - **Umzug ohne Befehle:** Auf einem frisch installierten Riegel wählst du beim ersten Öffnen „Sicherung übernehmen“ und lädst die Datei hoch. Danach ist alles wieder da, und deine Geräte musst du nicht neu einrichten. Siehe [Umzug](docs/installation.md#umzug-und-neuinstallation-des-rechners).
 
 ## 5.3.0

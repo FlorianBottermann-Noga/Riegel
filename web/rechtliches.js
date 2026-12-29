@@ -95,7 +95,7 @@ function datenschutzText() {
     absatz("Verbindest du Riegel mit Google, lädt Riegel den Verlauf aller Geräte alle 10 Minuten als Textdatei je Tag in einen Ordner deines Google Drive. Riegel sieht dort nur die Dateien, die es selbst angelegt hat. Für die Verbindung speichert Riegel deinen Zugang bei Google und die E-Mail-Adresse deines Kontos im Datenordner. Was durch die Frist oder das Löschen wegfällt, löscht Riegel auch in Google Drive. Nach dem Trennen bleiben die Dateien dort, bis du sie löschst."),
     absatz("Verbindest du außerdem „Suchen und Chrome-Verlauf“, holt Riegel einmal am Tag aus deinem Google-Konto, wonach du bei Google und YouTube gesucht hast, welche Videos du angesehen und welche Seiten du in Chrome geöffnet hast: Zeit, Suchbegriff oder Titel und Adresse. Von Adressen behält Riegel nur Suchbegriffe und Video-Kennungen. Das steht im Verlauf, auch in Google Drive, und folgt derselben Frist. Nach dem Trennen bleibt, was schon geholt ist, bis du den Verlauf löschst."),
     absatz("Für die Dateien in Google Drive gelten die Bedingungen von Google. Gibst du sie an ein anderes Programm weiter, löschst du sie auch dort."),
-    absatz("Nutzen andere Menschen eines dieser Geräte, sag ihnen vorher, dass Riegel ihre besuchten Websites festhält."),
+    absatz("Nutzen andere Menschen eines dieser Geräte, hole vorher ihre ausdrückliche Einwilligung ein. Riegel fragt beim Einschalten danach, prüfen kann es das nicht."),
     titel("Browser-Erweiterung"),
     absatz("Die Erweiterung holt nur die Regeln von deinem Riegel-Rechner und speichert sie im Browser. Besuchte Seiten meldet sie nicht."),
     titel("Löschen"),
@@ -116,6 +116,7 @@ function nutzungsText() {
     punkte(
       "Du entscheidest, was gesperrt wird und für wen.",
       "Filtere nur Geräte und Netze, für die du zuständig bist, und sag den Betroffenen Bescheid.",
+      "Schalte den Verlauf nur mit ausdrücklicher Einwilligung aller Betroffenen ein. Heimliche Überwachung kann strafbar sein.",
       "Bewahre Passwort und Schlüssel sicher auf. Ohne Einrichtungsschlüssel lassen sich erweiterte Sperren nicht aufheben. Einen neuen gibt es höchstens alle 30 Tage.",
       "Halte den Rechner, auf dem Riegel läuft, auf aktuellem Stand."),
     titel("4. Dienste anderer"),

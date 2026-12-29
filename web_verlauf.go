@@ -156,13 +156,18 @@ func (w *Web) verlaufEinstellungenHolen(rw http.ResponseWriter, r *http.Request)
 
 func (w *Web) verlaufEinstellungenSetzen(rw http.ResponseWriter, r *http.Request) {
 	var in struct {
-		An     *bool `json:"an"`
-		Monate *int  `json:"monate"`
+		An          *bool `json:"an"`
+		Monate      *int  `json:"monate"`
+		Zusicherung bool  `json:"zusicherung"`
 	}
 	if !w.verlaufBereit(rw) || !liesStrikt(rw, r, &in) {
 		return
 	}
 	e := w.sp.VerlaufEinstellungen()
+	if in.An != nil && *in.An && !e.An && !in.Zusicherung {
+		fehler(rw, http.StatusUnprocessableEntity, "Der Verlauf lässt sich nur mit der Zusicherung zum Schutz der Privatsphäre einschalten.")
+		return
+	}
 	if in.An != nil {
 		e.An = *in.An
 	}

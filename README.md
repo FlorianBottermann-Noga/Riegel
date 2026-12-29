@@ -59,7 +59,7 @@ Pakete zum Herunterladen, Zurückgehen, Entfernen und der Umzug auf einen andere
 - Wer Administratorrechte auf einem Gerät hat, kann die Einrichtung dort zurücknehmen.
 - Riegel wird von einer Person in der Freizeit entwickelt. Im täglichen Einsatz ist es unter Windows 11. Linux als Rechner für Riegel, Android und Chromebook sind bisher nur automatisch geprüft. Was genau, steht in jeder Anleitung.
 
-**Fair bleiben:** Filtere nur Geräte, für die du zuständig bist, und sag den Menschen, die sie nutzen, Bescheid. Das gilt besonders für den Verlauf.
+**Fair bleiben:** Filtere nur Geräte, für die du zuständig bist, und sag den Menschen, die sie nutzen, Bescheid. Für den Verlauf brauchst du ihre ausdrückliche Einwilligung.
 
 ## Datenschutz und Sicherheit
 

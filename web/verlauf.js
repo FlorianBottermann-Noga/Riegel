@@ -53,16 +53,9 @@ function verlaufKennzahlen(besuche) {
     zahlKachel("Geschätzte Zeit", zeit < 60 ? "–" : verlaufDauer(zeit).replace(/^ca\. /, "")));
 }
 
-/** Hinweis, solange der Verlauf aus ist, mit „Einschalten“ gleich daneben. */
+/** Hinweis, solange der Verlauf aus ist. „Einschalten“ führt zu den Einstellungen mit dem Hinweis zur Privatsphäre. */
 function verlaufAusHinweis() {
-  const knopf = knopfMit("Einschalten", "play", { class: "btn btn-small" });
-  knopf.addEventListener("click", () => beschaeftigt(knopf, async () => {
-    try {
-      await api("verlauf/einstellungen", { an: true });
-      toast("Der Verlauf ist an.");
-      zeigeSeite();
-    } catch (err) { if (!(err instanceof AbgemeldetFehler)) toast(err.message); }
-  }));
+  const knopf = knopfMit("Einschalten", "play", { class: "btn btn-small", href: "#/verlauf/einstellungen" });
   return h("div", { class: "notice notice-warn hinweis-zeile", role: "status" },
     h("span", { text: "Der Verlauf ist aus. Riegel zeichnet nichts auf." }), knopf);
 }
@@ -325,9 +318,25 @@ function verlaufLoeschenTafel() {
 
 // ---------- Verlauf › Einstellungen ----------
 
+const VERLAUF_PRIVATSPHAERE = "Damit siehst du den Verlauf aller verbundenen Geräte: welche Websites wann und ungefähr wie lange aufgerufen wurden. "
+  + "Achte darauf, dass du die Privatsphäre anderer Personen nicht verletzt. Hole die ausdrückliche Einwilligung aller Betroffenen ein, bevor du den Verlauf einschaltest.";
+const VERLAUF_ZUSICHERUNG = "Ich stelle sicher, dass die Privatsphäre betroffener Personen geschützt ist, und beabsichtige keine heimliche Überwachung des Internetverlaufs Dritter.";
+
 async function seiteVerlaufEinstellungen(ctx) {
   const e = await api("verlauf/einstellungen");
-  const an = h("input", { type: "checkbox", checked: e.an });
+  // Einschalten geht nur mit der Zusicherung, und zwar jedes Mal neu; das prüft auch der Dienst.
+  const zusicherung = h("input", { type: "checkbox", id: "verlauf-zusicherung" });
+  const zusicherungZeile = h("label", { class: "regel-check" }, zusicherung, VERLAUF_ZUSICHERUNG);
+  const schalter = h("button", { type: "button", id: "verlauf-schalter" });
+  const zustandAn = h("div", { "aria-live": "polite" });
+  const zeigeSchalter = () => {
+    zustandAn.replaceChildren(pille(e.an ? ["An", "an"] : ["Aus", ""]));
+    zusicherungZeile.hidden = e.an;
+    if (e.an) zusicherung.checked = false;
+    schalter.className = "btn" + (e.an ? "" : " btn-primary");
+    schalter.textContent = e.an ? "Verlauf ausschalten" : "Verlauf einschalten";
+    schalter.disabled = !e.an && !zusicherung.checked;
+  };
   const frist = h("select", {}, e.fristen.map((m) => h("option", { value: String(m), text: m + " Monaten" })));
   frist.value = String(e.monate);
   const speichern = async (neu, text) => {
@@ -337,15 +346,18 @@ async function seiteVerlaufEinstellungen(ctx) {
     } catch (err) {
       if (!(err instanceof AbgemeldetFehler)) toast(err.message);
     }
-    an.checked = e.an;
     frist.value = String(e.monate);
     stand.replaceChildren(verlaufStand(e.stand));
     void google.laden();
   };
-  an.addEventListener("change", async () => {
-    an.disabled = true;
-    try { await speichern({ an: an.checked }, an.checked ? "Der Verlauf ist an." : "Der Verlauf ist aus."); } finally { an.disabled = false; }
+  zusicherung.addEventListener("change", zeigeSchalter);
+  schalter.addEventListener("click", async () => {
+    await beschaeftigt(schalter, () => e.an ? speichern({ an: false }, "Der Verlauf ist aus.")
+      : speichern({ an: true, zusicherung: zusicherung.checked }, "Der Verlauf ist an."));
+    zeigeSchalter();
+    if (!schalter.disabled) schalter.focus(); else zusicherung.focus();
   });
+  zeigeSchalter();
   frist.addEventListener("change", () => {
     const monate = Number(frist.value);
     const text = "Löschen nach " + monate + " Monaten.";
@@ -363,7 +375,10 @@ async function seiteVerlaufEinstellungen(ctx) {
   ctx.fertig(
     seitenkopf({ titel: "Verlauf einstellen", text: "Aufzeichnen, automatisch löschen und Google.", zurueck: ["verlauf", "Verlauf"] }),
     karte("verlauf-aufzeichnen", "verlauf", "Aufzeichnen", "Gilt für alle deine Geräte. Gespeichert wird nur auf diesem Rechner.",
-      h("label", { class: "regel-check" }, an, "Verlauf aufzeichnen"),
+      { rechts: zustandAn },
+      h("div", { class: "notice notice-warn" }, h("span", { text: VERLAUF_PRIVATSPHAERE })),
+      zusicherungZeile,
+      h("div", { class: "aktionen" }, schalter),
       feld("verlauf-frist", "Automatisch löschen nach", frist),
       stand,
       h("p", { class: "klein muted", text: "Riegel sieht nur Websites, keine einzelnen Seiten. Die Dauer ist geschätzt." })),

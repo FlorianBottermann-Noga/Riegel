@@ -232,7 +232,21 @@ func TestVerlaufSchnittstelle(t *testing.T) {
 	if c, _ := anfrage(t, h, "POST", "/api/verlauf/einstellungen", map[string]any{"monate": 5}, nil); c != 422 {
 		t.Fatal("ungültige Frist angenommen:", c)
 	}
-	if c, j := anfrage(t, h, "POST", "/api/verlauf/einstellungen", map[string]any{"an": true, "monate": 6}, nil); c != 200 || j["an"] != true || j["monate"] != float64(6) {
+	// Einschalten nur mit der Zusicherung zum Schutz der Privatsphäre, jedes Mal neu.
+	for _, ohne := range []map[string]any{{"an": true, "monate": 6}, {"an": true, "zusicherung": false}} {
+		if c, _ := anfrage(t, h, "POST", "/api/verlauf/einstellungen", ohne, nil); c != 422 || sp.VerlaufEinstellungen().An {
+			t.Fatal("ohne Zusicherung eingeschaltet:", c, ohne)
+		}
+	}
+	for _, an := range []bool{true, false} {
+		if c, j := anfrage(t, h, "POST", "/api/verlauf/einstellungen", map[string]any{"an": an, "zusicherung": an}, nil); c != 200 || j["an"] != an {
+			t.Fatal(c, j)
+		}
+	}
+	if c, _ := anfrage(t, h, "POST", "/api/verlauf/einstellungen", map[string]any{"an": true}, nil); c != 422 {
+		t.Fatal("die frühere Zusicherung gilt weiter:", c)
+	}
+	if c, j := anfrage(t, h, "POST", "/api/verlauf/einstellungen", map[string]any{"an": true, "monate": 6, "zusicherung": true}, nil); c != 200 || j["an"] != true || j["monate"] != float64(6) {
 		t.Fatal(c, j)
 	}
 	if e := sp.VerlaufEinstellungen(); !e.An || e.Monate != 6 {

@@ -5,10 +5,10 @@ Riegel kann festhalten, welche Websites die Geräte unter „Meine Geräte“ au
 ## Einschalten
 
 1. Oben **Verlauf** wählen (am Handy unten) und dann **Verlauf einstellen**.
-2. **Verlauf aufzeichnen** einschalten.
+2. Den Hinweis zur Privatsphäre lesen, die Zusicherung anhaken und **Verlauf einschalten** wählen. Ohne den Haken geht es nicht. Nutzen andere Menschen eines der Geräte, hole vorher ihre ausdrückliche Einwilligung ein.
 3. Bei **Automatisch löschen nach** 3, 6, 9 oder 12 Monate wählen. Die Frist gilt für alle Geräte.
 
-Der Verlauf ist anfangs aus. Riegel zeichnet erst ab dem Einschalten auf. Ausschalten hält die Aufzeichnung an; was schon gespeichert ist, bleibt bis zum Ende der Frist oder bis du es löschst.
+Der Verlauf ist anfangs aus. Riegel zeichnet erst ab dem Einschalten auf. **Verlauf ausschalten** hält die Aufzeichnung an; was schon gespeichert ist, bleibt bis zum Ende der Frist oder bis du es löschst.
 
 ## Ansehen
 

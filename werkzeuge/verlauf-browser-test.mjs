@@ -176,16 +176,42 @@ try {
   await page.getByRole("button", { name: "Späterer Tag", exact: true }).click();
   await page.getByRole("heading", { name: "Heute", exact: true }).waitFor();
 
-  // Einschalten direkt aus dem Hinweis; die Ansicht bleibt offen.
-  await page.getByRole("button", { name: "Einschalten", exact: true }).click();
-  await page.waitForFunction(() => !document.body.textContent.includes("Der Verlauf ist aus."));
+  // Der Hinweis führt zu den Einstellungen. Einschalten geht erst mit der Zusicherung, auch am Dienst vorbei an der Oberfläche.
+  await page.getByRole("link", { name: "Einschalten", exact: true }).click();
+  const einschalten = page.getByRole("button", { name: "Verlauf einschalten", exact: true });
+  const zusicherung = page.getByRole("checkbox", { name: /keine heimliche Überwachung/ });
+  await page.getByText(/ausdrückliche Einwilligung aller Betroffenen/).waitFor();
+  assert.equal(await zusicherung.isChecked(), false);
+  assert(await einschalten.isDisabled(), "Ohne Zusicherung einschaltbar");
+  assert.equal((await api.post("/api/verlauf/einstellungen", { data: { an: true } })).status(), 422);
+  await zusicherung.check();
+  await zusicherung.uncheck();
+  assert(await einschalten.isDisabled(), "Nach dem Abwählen einschaltbar");
+  await page.setViewportSize({ width: 320, height: 800 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, "Hinweis zu breit bei 320");
+  await page.screenshot({ path: "browser-ergebnisse/verlauf-einschalten-320.png", fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: "browser-ergebnisse/verlauf-einschalten.png", fullPage: true });
+  await zusicherung.check();
+  await einschalten.click();
+  const ausschalten = page.getByRole("button", { name: "Verlauf ausschalten", exact: true });
+  await ausschalten.waitFor();
+  assert.equal(await zusicherung.count(), 0);
+  await ausschalten.click();
+  await einschalten.waitFor();
+  assert(await einschalten.isDisabled(), "Nach dem Ausschalten ohne neue Zusicherung einschaltbar");
+  await zusicherung.check();
+  await einschalten.click();
+  await ausschalten.waitFor();
   assert.equal((await (await api.get("/api/verlauf/einstellungen")).json()).an, true);
+  await page.goBack();
+  await page.waitForFunction(() => !document.body.textContent.includes("Der Verlauf ist aus."));
   await page.locator(".verlauf-liste strong", { hasText: "youtube.com" }).waitFor();
 
   // Einstellungen › Verlauf: Wer die Seite verlässt, schließt die geschützte Ansicht.
   await page.getByRole("link", { name: "Verlauf einstellen" }).click();
   await page.getByRole("heading", { name: "Aufzeichnen" }).waitFor();
-  assert(await page.getByLabel("Verlauf aufzeichnen").isChecked());
+  await page.getByRole("button", { name: "Verlauf ausschalten", exact: true }).waitFor();
   assert.match(await page.locator(".angaben").textContent(), /2 Tage/);
   await page.getByLabel("Automatisch löschen nach").selectOption("12");
   await page.waitForFunction(async () => (await (await fetch("/api/verlauf/einstellungen")).json()).monate === 12);

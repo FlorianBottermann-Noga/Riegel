@@ -33,6 +33,7 @@ Riegel sperrt Websites und zeigt auf Wunsch, welche aufgerufen wurden. Mehr soll
 
 ## Der Verlauf ist aus, bis man ihn einschaltet
 
+- Wer ihn einschaltet, sieht die Websites anderer. Deshalb verlangt Riegel jedes Mal die Zusicherung, dass die Betroffenen geschützt sind und niemand heimlich überwacht wird. Eine Einwilligung ersetzt sie nicht.
 - Er liegt im Klartext im Datenordner, nur für den Dienst und Administratoren lesbar. Verschlüsseln würde wenig ändern: Der Schlüssel läge daneben.
 - Google ist freiwillig und läuft über einen eigenen Zugang in deiner Google Cloud Console. Riegel bringt keinen mit und bekommt vom Herausgeber keinen.
 
