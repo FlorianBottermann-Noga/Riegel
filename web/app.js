@@ -915,6 +915,7 @@ const BEREICHE = [
   { titel: "Zugang von unterwegs", ikon: "globe", gruppe: "Geräte und Verlauf", text: "DuckDNS, Port und Zertifikat.", href: "geraete/zugang" },
   { titel: "Heimnetz", ikon: "wifi", gruppe: "Geräte und Verlauf", text: "Sperren für Geräte im WLAN.", href: "geraete/heimnetz" },
   { titel: "Verlauf", ikon: "verlauf", gruppe: "Geräte und Verlauf", text: "Aufzeichnen, löschen, Google.", href: "verlauf/einstellungen" },
+  { id: "aktualisieren", titel: "Aktualisieren", ikon: "refresh", gruppe: "Info", text: "Auf die neueste Version bringen." },
   { id: "ueber", titel: "Über Riegel", ikon: "info", gruppe: "Info", text: "Version und genauer Stand." },
   { id: "hinweise", titel: "Hinweise", ikon: "alert", gruppe: "Info", text: "Was Riegel kann und was nicht." },
   { id: "datenschutz", titel: "Datenschutz", ikon: "shield", gruppe: "Rechtliches", text: "Was Riegel speichert und wohin es geht." },
@@ -967,6 +968,7 @@ const BEREICH_INHALT = {
   passwort: (ctx) => seiteListenPasswort(ctx),
   schluessel: (ctx) => seiteSchluessel(ctx),
   sicherung: (ctx) => seiteSicherung(ctx),
+  aktualisieren: (ctx) => seiteAktualisieren(ctx),
   ueber: (ctx) => {
     // Nach einem Neuladen ist der Status noch unterwegs: einmal nachziehen, sobald er da ist.
     if (!zustand.status) beiStatus(() => { if (ctx.aktuell()) ctx.fertig(ueberKarte()); });

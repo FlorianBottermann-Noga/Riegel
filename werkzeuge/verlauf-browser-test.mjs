@@ -118,7 +118,9 @@ try {
   await page.locator("#toast", { hasText: "youtube.com ist jetzt auf allen Geräten erweitert gesperrt." }).waitFor();
   await besuche.nth(1).getByText("Erweitert gesperrt", { exact: true }).waitFor();
   await sperrFrage.waitFor({ state: "hidden" });
-  assert.equal(await page.evaluate(() => document.activeElement.closest(".verlauf-besuch")?.dataset.website), "youtube.com", "Fokus nach dem Sperren verloren");
+  // Der Fokus springt erst, wenn der Browser das Schließen des Fensters gemeldet hat.
+  await page.waitForFunction(() => document.activeElement.closest(".verlauf-besuch")?.dataset.website === "youtube.com", null, { timeout: 5000 })
+    .catch(() => assert.fail("Fokus nach dem Sperren verloren"));
   const regeln = async (wert) => (await page.evaluate((w) => regelAPI("regeln?suche=" + w, undefined, "GET"), wert)).regeln;
   const [neu] = await regeln("youtube.com");
   assert.deepEqual([neu.wert, neu.subdomains, neu.schutz, neu.aktiv, neu.kurz_minuten || 0], ["youtube.com", true, "key", true, 0]);

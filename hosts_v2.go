@@ -260,6 +260,14 @@ func AgentV2(ctx context.Context, o agentOptionen) error {
 	}
 	ticker := time.NewTicker(takt)
 	defer ticker.Stop()
+	if o.kopplungFolgen {
+		if a := neuerAktualisierer(o.daten); a != nil {
+			lauf, stopp := context.WithCancel(ctx)
+			fertig := make(chan struct{})
+			go func() { defer close(fertig); a.laufe(lauf, k) }()
+			defer func() { stopp(); <-fertig }()
+		}
+	}
 	var melder fehlerMelder
 	for {
 		if o.kopplungFolgen && kopplungGeaendert(o.kopplung, k) {

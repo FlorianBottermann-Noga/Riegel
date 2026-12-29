@@ -8,7 +8,7 @@ Riegel sperrt Websites, die du nicht aufrufen willst, auf allen deinen Geräten:
 
 ## Installieren
 
-Auf dem Rechner, der zu Hause immer läuft. Für ein Update gibst du denselben Befehl noch einmal ein.
+Auf dem Rechner, der zu Hause immer läuft. Danach aktualisierst du Riegel in der Oberfläche unter **Einstellungen › Aktualisieren** oder mit demselben Befehl.
 
 **Windows**, in einer PowerShell als Administrator (Rechtsklick auf **Start** › **Terminal (Administrator)**):
 
@@ -63,7 +63,7 @@ Pakete zum Herunterladen, Zurückgehen, Entfernen und der Umzug auf einen andere
 
 ## Datenschutz und Sicherheit
 
-Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungsstatistik und sucht nicht selbst nach Updates. Die Verwaltung ist nur auf diesem Rechner erreichbar. Was von außen erreichbar ist, wie Riegel das schützt und wie du eine Lücke vertraulich meldest, steht in [SECURITY.md](SECURITY.md).
+Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungsstatistik und sucht nicht von selbst nach Updates, sondern nur, wenn du darauf klickst. Die Verwaltung ist nur auf diesem Rechner erreichbar. Was von außen erreichbar ist, wie Riegel das schützt und wie du eine Lücke vertraulich meldest, steht in [SECURITY.md](SECURITY.md).
 
 ## Lizenz
 

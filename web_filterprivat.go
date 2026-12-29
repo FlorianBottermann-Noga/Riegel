@@ -100,6 +100,7 @@ func filterOhneAnsicht(r *http.Request) bool {
 	if strings.HasPrefix(p, "/api/app/") || strings.HasPrefix(p, "/api/konto/") || p == "/api/konto" ||
 		strings.HasPrefix(p, "/api/filteransicht/") ||
 		strings.HasPrefix(p, "/api/heimnetz") || strings.HasPrefix(p, "/api/anschluss") || strings.HasPrefix(p, "/api/doh") ||
+		strings.HasPrefix(p, "/api/aktualisierung") ||
 		strings.HasPrefix(p, "/api/sicherung") || // prüft Passwort und Einrichtungsschlüssel selbst
 		strings.HasPrefix(p, "/api/google") { // Verbinden und Trennen prüfen das Passwort selbst
 		return true

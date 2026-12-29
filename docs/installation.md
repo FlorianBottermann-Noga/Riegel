@@ -6,7 +6,7 @@ Die übrigen Geräte bekommen keinen Installer. iPhone und iPad, Android-Geräte
 
 ## Mit einem Befehl
 
-Der Befehl lädt die neueste Version von GitHub, vergleicht ihre Prüfsumme (SHA-256) mit der Angabe von GitHub und startet den Installer. **Für ein Update gibst du denselben Befehl noch einmal ein.** Er sichert vorher den bisherigen Stand.
+Der Befehl lädt die neueste Version von GitHub, vergleicht ihre Prüfsumme (SHA-256) mit der Angabe von GitHub und startet den Installer. **Für ein Update** genügt ab Version 5.5.0 ein Klick, siehe [In Riegel aktualisieren](#in-riegel-aktualisieren). Derselbe Befehl geht auch. Beides sichert vorher den bisherigen Stand.
 
 **Windows**, in einer PowerShell als Administrator (Rechtsklick auf **Start** › **Terminal (Administrator)**):
 
@@ -21,6 +21,15 @@ curl -fsSL https://raw.githubusercontent.com/FlorianBottermann-Noga/Riegel/main/
 ```
 
 Ein Konto bei GitHub brauchst du dafür nicht. Stimmt die Prüfsumme nicht oder ist GitHub nicht erreichbar, ändert der Befehl nichts. Wer vorher lesen will, was er tut: Die beiden Skripte [installieren.ps1](https://github.com/FlorianBottermann-Noga/Riegel/blob/main/installieren.ps1) und [installieren.sh](https://github.com/FlorianBottermann-Noga/Riegel/blob/main/installieren.sh) sind kurz.
+
+## In Riegel aktualisieren
+
+**Einstellungen › Aktualisieren › Jetzt aktualisieren.** Riegel fragt GitHub nach der neuesten Version und fragt dich, bevor es sie installiert. Es dauert ein bis zwei Minuten. So lange laden eingerichtete Geräte keine Seiten.
+
+- Riegel lädt dasselbe Paket wie der Befehl und vergleicht seine Prüfsumme mit der Angabe von GitHub. Stimmt sie nicht, ändert sich nichts.
+- Startet die neue Version nicht, stellt der Installer die bisherige wieder her. Riegel zeigt dann den Fehler. Einzelheiten stehen in `protokoll.txt` im Ordner `Aktualisierung` neben den Daten, lesbar nur für Administratoren.
+- Von selbst sucht Riegel nie nach Updates.
+- Das geht unter Windows und Linux mit Intel oder AMD, wenn Riegel mit dem Installer eingerichtet ist.
 
 ## Pakete zum Herunterladen
 
@@ -228,7 +237,8 @@ Der Installer nimmt die neueste vollständige Sicherung auf dem Stick, prüft si
   - die Sicherung als Datei herunterladen, Entfernen samt Daten, Neuinstallation und Hochladen auf dem leeren Rechner
   - eine beschädigte Sicherung wird abgelehnt, und wenn Riegel mit ihr nicht startet, kommen die bisherigen Daten zurück
   - die Installation mit einem Befehl: Eine falsche oder fehlende Prüfsumme bricht ab, ein zweiter Aufruf ändert nichts
+  - Aktualisieren über die Oberfläche: Eine falsche Prüfsumme und ein scheiternder Installer lassen die bisherige Version laufen und melden den Fehler
   - unter Windows außerdem, dass die installierten Dateien keine Download-Markierung mehr tragen
 - **In der CI, Umzug über Kreuz:** Ein Linux-Rechner übernimmt die Sicherung vom Windows-Rechner und umgekehrt, als Datei und vom Stick. Danach stimmen Passwort, Sperren, Gerät, Verlauf und Google-Zugang.
 - **Auf einem echten Rechner:** mehrere Aktualisierungen und das Sichern auf einen USB-Stick unter Windows 11.
-- **Noch nicht geprüft:** der Umzug mit der Datei auf echten Rechnern mit echten Geräten, Neuinstallation, Übernehmen und Entfernen auf einem echten Windows-Rechner, der Doppelklick auf `Riegel installieren.cmd`, die Nachfrage nach Administratorrechten beim Befehl, die Deinstallation über Einstellungen › Apps und jede Installation auf einem echten Linux-Rechner.
+- **Noch nicht geprüft:** das Aktualisieren über die Oberfläche auf einem echten Rechner und ob das Symbol im Infobereich danach von selbst wiederkommt, der Umzug mit der Datei auf echten Rechnern mit echten Geräten, Neuinstallation, Übernehmen und Entfernen auf einem echten Windows-Rechner, der Doppelklick auf `Riegel installieren.cmd`, die Nachfrage nach Administratorrechten beim Befehl, die Deinstallation über Einstellungen › Apps und jede Installation auf einem echten Linux-Rechner.

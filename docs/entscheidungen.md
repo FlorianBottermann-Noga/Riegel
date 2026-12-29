@@ -25,6 +25,11 @@ Riegel sperrt Websites und zeigt auf Wunsch, welche aufgerufen wurden. Mehr soll
 - Ein vergessener Schlüssel lässt sich ersetzen, aber höchstens alle 30 Tage. Riegel zeigt den neuen einmal, und er gilt erst, wenn er abgetippt ist.
 - Alle aktiven Sperren gelten zusammen. Eine Ausnahme gilt nur in ihrer eigenen Sperre, „Immer erlauben“ für alle.
 
+## Aktualisieren nur auf Klick
+
+- Riegel sucht nicht von selbst nach neuen Versionen. So baut es keine Verbindung auf, die niemand veranlasst hat, und der Filter startet nicht unerwartet neu.
+- Der Webfilter kann sich nicht selbst ersetzen, denn er läuft ohne Administratorrechte. Das übernimmt der Agent, und zwar mit demselben Installer wie beim Befehl. So gibt es nur einen Weg mit Sicherung und Rückweg.
+
 ## Umzug mit einer Datei
 
 - Geräte erkennen Riegel an Name, Adresse und Zertifikat. Nimmt der neue Rechner diese Daten mit, merken sie vom Umzug nichts.

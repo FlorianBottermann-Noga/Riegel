@@ -133,7 +133,8 @@ func (w *Web) browserAuth(r *http.Request) string {
 }
 
 func browserAgentPfad(p string) bool {
-	return p == "/api/v2/browser/policy" || p == "/api/v2/browser/status" || p == "/api/v2/agent/policy" || p == "/api/v2/agent/status"
+	return p == "/api/v2/browser/policy" || p == "/api/v2/browser/status" || p == "/api/v2/agent/policy" || p == "/api/v2/agent/status" ||
+		p == "/api/v2/agent/auftrag" || p == "/api/v2/agent/ergebnis"
 }
 
 func (w *Web) browserRouten(mux *http.ServeMux) {

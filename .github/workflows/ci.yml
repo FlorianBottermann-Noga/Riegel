@@ -136,11 +136,12 @@ jobs:
             -AltExe (Resolve-Path sainfra-alt.exe) -NeuExe (Resolve-Path sainfra-neu.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) `
             -AltCommit $env:ALT_COMMIT -NeuCommit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { exit 1 }
-      - name: Installation mit einem Befehl prüfen
+      - name: Installation mit einem Befehl und Aktualisieren über die Oberfläche prüfen
         shell: pwsh
         run: |
           & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File werkzeuge/befehl-test.ps1 `
-            -Exe (Resolve-Path sainfra-neu.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) -Commit $env:GITHUB_SHA
+            -Exe (Resolve-Path sainfra-neu.exe) -InfobereichExe (Resolve-Path Riegel-neu.exe) -Commit $env:GITHUB_SHA `
+            -AltExe (Resolve-Path sainfra-alt.exe) -AltCommit $env:ALT_COMMIT
           if ($LASTEXITCODE -ne 0) { exit 1 }
       # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
@@ -176,8 +177,8 @@ jobs:
           go build -trimpath -ldflags="-X main.buildCommit=$GITHUB_SHA -X main.buildTime=$(git show -s --format=%cI HEAD) -X main.buildState=sauber" -o paket-neu/sainfra .
       - name: Neuinstallation, Rückweg, Zurück, Umzug und Entfernen prüfen
         run: werkzeuge/linux-installer-test.sh paket-alt paket-neu 1111111111111111111111111111111111111111 "$GITHUB_SHA"
-      - name: Installation mit einem Befehl prüfen
-        run: werkzeuge/befehl-test.sh paket-neu "$GITHUB_SHA"
+      - name: Installation mit einem Befehl und Aktualisieren über die Oberfläche prüfen
+        run: werkzeuge/befehl-test.sh paket-neu "$GITHUB_SHA" paket-alt 1111111111111111111111111111111111111111
       # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
@@ -264,6 +265,7 @@ jobs:
           node werkzeuge/app-sperre-browser-test.mjs
           node werkzeuge/verlauf-browser-test.mjs
           node werkzeuge/sicherung-browser-test.mjs
+          node werkzeuge/aktualisierung-browser-test.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:

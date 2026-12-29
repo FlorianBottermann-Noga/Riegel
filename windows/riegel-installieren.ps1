@@ -237,8 +237,29 @@ function Entferne-Infobereich {
 # Startet Riegel im Infobereich über den Startmenü-Eintrag. explorer.exe öffnet ihn in der
 # Sitzung des angemeldeten Benutzers und ohne Administratorrechte, auch wenn dieses Skript
 # als Administrator läuft. Riegel öffnet dabei auch sein Fenster.
+# Beim Aktualisieren über die Oberfläche läuft dieses Skript als SYSTEM, ohne Sitzung am Bildschirm.
+# Dann startet eine einmalige Aufgabe das Symbol beim angemeldeten Benutzer, ohne Fenster.
 function Starte-Infobereich {
     if ($env:CI -or -not (Test-Path -LiteralPath $infobereichLink)) { return }
+    if ([Security.Principal.WindowsIdentity]::GetCurrent().IsSystem) {
+        $aufgabe = 'Riegel im Infobereich starten'
+        try {
+            $befehl = (Lies-Autostart)
+            if (-not $befehl) { return }
+            $argumente = $befehl.Substring($befehl.IndexOf('"', 1) + 1).Trim()
+            Register-ScheduledTask -TaskName $aufgabe -Force `
+                -Action (New-ScheduledTaskAction -Execute ('"' + $infobereichExe + '"') -Argument $argumente) `
+                -Principal (New-ScheduledTaskPrincipal -GroupId 'S-1-5-32-545' -RunLevel Limited) `
+                -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)) | Out-Null
+            Start-ScheduledTask -TaskName $aufgabe
+            Start-Sleep -Seconds 3
+        } catch {
+            Write-Warning "Das Symbol im Infobereich startet erst bei der nächsten Anmeldung: $($_.Exception.Message)"
+        } finally {
+            Unregister-ScheduledTask -TaskName $aufgabe -Confirm:$false -ErrorAction SilentlyContinue
+        }
+        return
+    }
     Start-Process -FilePath (Join-Path $env:SystemRoot 'explorer.exe') -ArgumentList ('"' + $infobereichLink + '"')
 }
 

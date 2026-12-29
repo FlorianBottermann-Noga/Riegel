@@ -48,7 +48,8 @@ type Web struct {
 	google          *GoogleDrive // lädt den Verlauf in das eigene Google Drive
 	googleMu        sync.Mutex
 	googleStart     *googleAnmeldung // laufende Anmeldung bei Google
-	neustart        func()           // beendet Riegel nach dem Übernehmen einer Sicherung; der Dienst startet neu
+	aktualisierung  aktualisierungStand
+	neustart        func() // beendet Riegel nach dem Übernehmen einer Sicherung; der Dienst startet neu
 
 	mu          sync.Mutex
 	einrichtung *ausstehend // erster Schlüssel (vor der Einrichtung)
@@ -95,6 +96,7 @@ func (w *Web) Handler() http.Handler {
 	w.korrekturRouten(mux)
 	w.kontoRouten(mux)
 	w.sicherungRouten(mux)
+	w.aktualisierungRouten(mux)
 	w.filterPrivatRouten(mux)
 	w.schutzRouten(mux)
 	w.lokaleRouten(mux)

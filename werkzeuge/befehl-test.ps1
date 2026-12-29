@@ -1,12 +1,15 @@
 ﻿#requires -RunAsAdministrator
 # CI: prüft die Installation mit einem Befehl unter Windows (installieren.ps1): Ein Paket mit falscher
 # oder fehlender Prüfsumme wird abgelehnt, das richtige installiert, ein zweiter Aufruf ändert nichts.
+# Danach dasselbe über die Oberfläche: Ein installiertes älteres Riegel aktualisiert sich selbst.
 # GitHub spielt werkzeuge/release-attrappe.py nach.
 # Nur für GitHub-Runner gedacht; verändert Dienste und Programmordner des Rechners.
 param(
     [Parameter(Mandatory = $true)][string]$Exe,
     [Parameter(Mandatory = $true)][string]$InfobereichExe,
-    [Parameter(Mandatory = $true)][string]$Commit
+    [Parameter(Mandatory = $true)][string]$Commit,
+    [Parameter(Mandatory = $true)][string]$AltExe,
+    [Parameter(Mandatory = $true)][string]$AltCommit
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -38,6 +41,23 @@ function Befehl([string]$Fall) {
         Remove-Item Env:RIEGEL_QUELLE
     }
 }
+# Die Dienste fragen die Attrappe statt GitHub.
+function Quelle([string]$Fall) {
+    foreach ($n in @('SAInfraCore', 'SAInfraAgent')) {
+        New-ItemProperty -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Services\$n" -Name Environment -PropertyType MultiString -Value @("RIEGEL_QUELLE=$basis/$Fall") -Force | Out-Null
+    }
+    foreach ($n in @('SAInfraAgent', 'SAInfraCore')) { Stop-Service -Name $n -Force }
+    foreach ($n in @('SAInfraCore', 'SAInfraAgent')) { Start-Service -Name $n }
+}
+function Knopf([string[]]$Argumente) {
+    $vorher = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $env:PYTHONIOENCODING = 'utf-8'
+    try {
+        & python 'werkzeuge/aktualisierung-test.py' '--programm' (Join-Path $programmOrdner 'sainfra.exe') @Argumente 2>&1 | ForEach-Object { Write-Host "  $_" }
+        return $LASTEXITCODE
+    } finally { $ErrorActionPreference = $vorher }
+}
 function Stand { return (& (Join-Path $programmOrdner 'sainfra.exe') version --json | ConvertFrom-Json).commit }
 
 $server = Start-Process -FilePath 'python' -PassThru -WindowStyle Hidden -ArgumentList @(
@@ -59,6 +79,37 @@ try {
     & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass `
         -File (Join-Path $programmOrdner 'riegel-installieren.ps1') -Entfernen -DatenLoeschen -Bestaetigt
     Pruefe ($LASTEXITCODE -eq 0) 'Entfernen gelingt'
+
+    $daten = Join-Path $env:ProgramData 'SlowAutomatics Infrastructure'
+    $arbeit = Join-Path $daten 'Aktualisierung'
+    $alt = Join-Path $env:RUNNER_TEMP 'paket-befehl-alt'
+    Copy-Item -LiteralPath $paket -Destination $alt -Recurse
+    Copy-Item -LiteralPath $AltExe -Destination (Join-Path $alt 'sainfra.exe') -Force
+    $ps51 = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    & $ps51 -NoProfile -ExecutionPolicy Bypass -File (Join-Path $alt 'riegel-installieren.ps1')
+    Pruefe ($LASTEXITCODE -eq 0 -and (Stand) -eq $AltCommit) 'Ältere Version installiert'
+    Quelle 'falsch'
+    Pruefe ((Knopf @('--erwartet', 'fehler', '--text', 'stimmt nicht')) -eq 0) 'Oberfläche: falsche Prüfsumme abgelehnt'
+    Quelle 'defekt'
+    Pruefe ((Knopf @('--erwartet', 'fehler', '--text', 'nicht gelungen')) -eq 0) 'Oberfläche: Fehler des Installers gemeldet'
+    Pruefe ([bool](Select-String -LiteralPath (Join-Path $arbeit 'protokoll.txt') -Pattern 'Testfehler' -Quiet)) 'Oberfläche: Protokoll des Installers bleibt liegen'
+    Pruefe ((Stand) -eq $AltCommit) 'Oberfläche: die ältere Version läuft weiter'
+    Quelle 'gut'
+    Pruefe ((Knopf @('--erwartet', $Commit)) -eq 0) 'Oberfläche: aktualisiert'
+    for ($i = 0; $i -lt 90 -and (Test-Path -LiteralPath $arbeit); $i++) { Start-Sleep -Seconds 1 }
+    Pruefe (-not (Test-Path -LiteralPath $arbeit)) 'Oberfläche: keine Reste der Aktualisierung'
+    Pruefe (@(Get-Service -Name 'SAInfraCore', 'SAInfraAgent' | Where-Object { $_.Status -eq 'Running' }).Count -eq 2) 'Oberfläche: beide Dienste laufen'
+    Pruefe (-not (Get-ScheduledTask -TaskName 'Riegel im Infobereich starten' -ErrorAction SilentlyContinue)) 'Oberfläche: keine Aufgabe bleibt zurück'
+    & $ps51 -NoProfile -ExecutionPolicy Bypass -File (Join-Path $programmOrdner 'riegel-installieren.ps1') -Entfernen -DatenLoeschen -Bestaetigt
+    Pruefe ($LASTEXITCODE -eq 0) 'Entfernen gelingt noch einmal'
+} catch {
+    Write-Host "FEHLER: $($_.Exception.Message)"
+    $wurzel = Join-Path $env:ProgramData 'SlowAutomatics Infrastructure'
+    foreach ($log in @('Aktualisierung\protokoll.txt', 'Agent\sainfra.log', 'Core\sainfra.log')) {
+        $pfad = Join-Path $wurzel $log
+        if (Test-Path -LiteralPath $pfad) { Write-Host "--- $log"; Get-Content -LiteralPath $pfad -Tail 40 | ForEach-Object { Write-Host "  $_" } }
+    }
+    exit 1
 } finally {
     Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
 }
