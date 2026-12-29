@@ -6,7 +6,7 @@
  * Verbindungen ins Internet oder neue gespeicherte Daten gehören hier hinein.
  */
 
-const RECHTSSTAND = "28. Dezember 2026";
+const RECHTSSTAND = "29. Dezember 2026";
 const PROJEKTSEITE = "github.com/FlorianBottermann-Noga/Riegel";
 
 function lesetext(...inhalt) {
@@ -47,6 +47,7 @@ function hinweiseText() {
     absatz("Bewahre den Einrichtungsschlüssel getrennt von diesem Rechner auf, gedruckt oder im Passwort-Manager. Ohne ihn lässt sich keine erweiterte Sperre aufheben."),
     absatz("Schlüssel vergessen? Unter Einstellungen › Einrichtungsschlüssel zeigt Riegel einmal in 30 Tagen einen neuen. Er erscheint nur einmal."),
     absatz("Passwort vergessen? Auf dem Sperrbildschirm oder unter Einstellungen › Passwort „Passwort vergessen?“ wählen und mit dem Einrichtungsschlüssel ein neues festlegen."),
+    absatz("Neuer Rechner? Unter Einstellungen › Sicherung und Umzug lädst du alle Daten als eine Datei herunter und auf dem neuen Rechner wieder hoch."),
     titel("Was von außen erreichbar ist"),
     absatz("Die Verwaltung öffnet sich nur auf diesem Rechner. Von außen antwortet Riegel nur dem Filter eingerichteter Geräte, jedes mit eigener geheimer Adresse. Ein entferntes Gerät verliert seine sofort."),
     titel("Filterlisten"),
@@ -69,6 +70,7 @@ function datenschutzText() {
       "Der Verlauf, wenn du ihn einschaltest (siehe unten).",
       "Ein Protokoll des Riegel-Dienstes: Start, Fehler, Pausen, geänderte Einstellungen und eingerichtete Geräte. Welche Websites gesperrt sind oder aufgerufen werden, steht nicht darin. Es bleibt klein, Altes fällt weg."),
     absatz("Alles liegt im Datenordner von Riegel: unter Windows in „C:\\ProgramData\\SlowAutomatics Infrastructure“, unter Linux in „/var/lib/sainfra“."),
+    absatz("Unter Einstellungen › Sicherung und Umzug lädst du all das auf Wunsch als eine Datei herunter, ohne das Protokoll. Sie ist mit deinem Passwort verschlüsselt. Wo du sie aufbewahrst, entscheidest du; Riegel schickt sie nirgendwohin."),
     titel("Was nur im Arbeitsspeicher liegt"),
     absatz("Diese Angaben verschwinden, wenn Riegel neu startet:"),
     punkte(

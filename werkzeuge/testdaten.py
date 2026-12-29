@@ -2,11 +2,14 @@
 
 Die Installer-Prüfungen der CI legen ihn mit einer älteren Version an und prüfen ihn nach
 Aktualisierung, Rückweg, Zurück, Neuinstallation auf den vorhandenen Daten und Umzug.
+„herunterladen“ und „hochladen“ gehen den Weg der Oberfläche: Sicherung als Datei holen und auf
+einem frisch installierten Riegel übernehmen.
 „ergaenzen“ schreibt bei angehaltenem Webfilter direkt in dessen Datenordner, was sich ohne
 echten DuckDNS-Namen und ohne Google nicht über die Oberfläche anlegen lässt.
 Alle Werte sind Testwerte; es werden keine echten Daten verarbeitet.
 """
 import argparse
+import base64
 import datetime
 import http.cookiejar
 import json
@@ -24,10 +27,11 @@ GOOGLE = {"client_id": "testdaten.apps.googleusercontent.com", "ordner": "Testda
 BESUCHT = "besucht.example"
 
 parser = argparse.ArgumentParser()
-parser.add_argument("modus", choices=["anlegen", "ergaenzen", "pruefen"])
+parser.add_argument("modus", choices=["anlegen", "ergaenzen", "pruefen", "herunterladen", "hochladen"])
 parser.add_argument("--basis", default="http://127.0.0.1:8053")
 parser.add_argument("--heimnetz", action="store_true", help="Heimnetz-Anschluss auf Port 5300 einrichten bzw. prüfen")
 parser.add_argument("--core", help="Nur ergaenzen: Datenordner des angehaltenen Webfilters")
+parser.add_argument("--datei", help="Nur herunterladen und hochladen: die Sicherung")
 parser.add_argument("--merke", required=True, help="Datei, in der anlegen festhält, was pruefen erwartet")
 parser.add_argument("--warten", type=float, default=90)
 args = parser.parse_args()
@@ -35,15 +39,15 @@ args = parser.parse_args()
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
-def api(pfad, daten=None, methode=None, ansicht=""):
+def api(pfad, daten=None, methode=None, ansicht="", lies=json.load):
     headers = {"Content-Type": "application/json", "X-SAInfra": "1"}
     if ansicht:
         headers["X-SAInfra-Ansicht"] = ansicht
     body = None if daten is None else json.dumps(daten).encode()
     req = urllib.request.Request(args.basis + pfad, data=body, headers=headers, method=methode)
     try:
-        with opener.open(req, timeout=10) as antwort:
-            return json.load(antwort)
+        with opener.open(req, timeout=30) as antwort:
+            return lies(antwort)
     except urllib.error.HTTPError as fehler:
         raise RuntimeError(f"{methode or ('POST' if body else 'GET')} {pfad}: {fehler.code} {fehler.read()[:300]!r}") from None
 
@@ -93,8 +97,38 @@ if args.modus == "ergaenzen":
     ergaenzen(args.core)
     raise SystemExit
 
+def herunterladen(pfad):
+    inhalt = api("/api/sicherung", {"passwort": PASSWORT}, lies=lambda antwort: antwort.read())
+    assert BESUCHT.encode() not in inhalt and REGELN[0][0].encode() not in inhalt, "Sicherung ist nicht verschlüsselt"
+    with open(pfad, "wb") as datei:
+        datei.write(inhalt)
+    print(f"Sicherung heruntergeladen: {len(inhalt)} Bytes.")
+
+
+def hochladen(pfad):
+    """Auf einem frischen Riegel; danach beendet es sich, und die Dienstverwaltung startet es neu."""
+    assert api("/api/start")["eingerichtet"] is False, "Riegel ist schon eingerichtet"
+    with open(pfad, "rb") as datei:
+        inhalt = base64.b64encode(datei.read()).decode()
+    api("/api/sicherung/uebernehmen", {"datei": inhalt, "passwort": PASSWORT, "schluessel": ""})
+    ende = time.time() + args.warten
+    while time.time() < ende:
+        try:
+            if api("/api/start")["eingerichtet"] and api("/api/bereit").get("bereit") is True:
+                print("Sicherung übernommen, Riegel ist neu gestartet.")
+                return
+        except (OSError, RuntimeError, ValueError):
+            pass
+        time.sleep(0.5)
+    raise RuntimeError("Riegel ist nach dem Übernehmen nicht wieder da")
+
+
 warte_bereit()
 start = api("/api/start")
+if args.modus in ("herunterladen", "hochladen"):
+    api("/api/lokal/sitzung", {})
+    (herunterladen if args.modus == "herunterladen" else hochladen)(args.datei)
+    raise SystemExit
 
 if args.modus == "anlegen":
     # Wie beim ersten Öffnen auf dem Rechner: lokale Sitzung, dann das Adminpasswort festlegen.

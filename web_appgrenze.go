@@ -13,7 +13,7 @@ func appZugangsWechsel(r *http.Request) bool {
 		return false
 	}
 	switch r.URL.Path {
-	case "/api/app/sperren", "/api/app/entsperren", "/api/konto/zuruecksetzen":
+	case "/api/app/sperren", "/api/app/entsperren", "/api/konto/zuruecksetzen", uebernehmenPfad:
 		return true
 	}
 	return false

@@ -21,9 +21,15 @@ Riegel sperrt Websites und zeigt auf Wunsch, welche aufgerufen wurden. Mehr soll
 
 ## Normal und erweitert
 
-- Eine normale Sperre lässt sich mit dem Passwort ändern. Eine **erweiterte** Sperre lässt sich nur mit dem Einrichtungsschlüssel aufheben oder abschwächen. Das gilt auch für Ausnahmen, „Immer erlauben“ und mehr Minuten bei „Kurz erlauben“.
+- Eine normale Sperre lässt sich mit dem Passwort ändern. Eine **erweiterte** Sperre lässt sich nur mit dem Einrichtungsschlüssel aufheben oder abschwächen. Das gilt auch für Ausnahmen, „Immer erlauben“ und mehr Minuten bei „Kurz erlauben“ und das Übernehmen einer Sicherung.
 - Ein vergessener Schlüssel lässt sich ersetzen, aber höchstens alle 30 Tage. Riegel zeigt den neuen einmal, und er gilt erst, wenn er abgetippt ist.
 - Alle aktiven Sperren gelten zusammen. Eine Ausnahme gilt nur in ihrer eigenen Sperre, „Immer erlauben“ für alle.
+
+## Umzug mit einer Datei
+
+- Geräte erkennen Riegel an Name, Adresse und Zertifikat. Nimmt der neue Rechner diese Daten mit, merken sie vom Umzug nichts.
+- Die Datei ist immer verschlüsselt, denn sie enthält Zugänge und landet leicht in einem Cloudordner. Riegel nutzt dafür das Adminpasswort, damit man sich kein zweites merken muss.
+- Riegel lädt sie nirgendwohin. Wo sie liegt, entscheidet, wer sie herunterlädt.
 
 ## Der Verlauf ist aus, bis man ihn einschaltet
 

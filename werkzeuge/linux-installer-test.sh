@@ -2,7 +2,8 @@
 # CI: prüft linux/riegel-installieren.sh auf einem Runner mit systemd: Neuinstallation, Rückweg nach
 # Fehler, Aktualisierung, Wiederholung, Zurück, Entfernen mit bleibenden Daten, Neuinstallation auf
 # diesen Daten, Sichern auf einen USB-Stick (FAT), Entfernen samt Daten, Neuinstallation auf einem
-# leeren Rechner und Übernehmen vom Stick. Mit aktiver ufw. Eine Kopie der Sicherung bleibt im Ordner
+# leeren Rechner und Übernehmen vom Stick, dazu denselben Umzug mit der Datei aus der Oberfläche.
+# Mit aktiver ufw. Eine Kopie der Sicherung bleibt im Ordner
 # „umzug“. Mit UMZUG_VON=ORDNER prüft der Test nur, ob Riegel die Sicherung aus ORDNER übernimmt;
 # so prüft die CI den Umzug von Windows.
 # Nur für GitHub-Runner gedacht; verändert Dienste, Benutzer, /etc/hosts und die Firewall.
@@ -40,6 +41,16 @@ hosts_gesperrt() {
 }
 firewall_offen() { sudo ufw status | grep >/dev/null '^8853/tcp'; }
 daten() { python3 werkzeuge/testdaten.py "$1" --merke "$MERKE" ${2:+"$2"}; }
+# Umzug mit der Datei aus der Oberfläche: auf einem leeren Rechner hochladen, dann wieder leeren.
+umzug_als_datei() {
+	installer "$NEU"
+	python3 werkzeuge/testdaten.py hochladen --merke "$MERKE" --datei "$1"
+	pruefe_riegel "Nach dem Hochladen der Sicherung" "$COMMIT_NEU"
+	daten pruefen
+	pruefe "Gesperrte Namen stehen nach dem Hochladen in /etc/hosts" hosts_gesperrt
+	pruefe "Keine Reste der Übernahme" nicht sudo test -e "$DATEN/Core/uebernahme"
+	installer /opt/sainfra --entfernen --daten-loeschen --bestaetigt
+}
 installer() { sudo "$1/riegel-installieren.sh" "${@:2}"; }
 sicherungen() { sudo find "$DATEN/Altbestand" -mindepth 1 -maxdepth 1 -type d -name 'Riegel-Aktualisierung-*' 2>/dev/null | wc -l; }
 
@@ -80,6 +91,8 @@ sudo ufw --force enable >/dev/null
 trap 'sudo ufw --force disable >/dev/null || true' EXIT
 
 if [ -n "${UMZUG_VON:-}" ]; then
+	echo "--- Umzug: Datei von einem anderen System hochladen"
+	umzug_als_datei "$UMZUG_VON/umzug.riegel"
 	echo "--- Umzug: Sicherung von einem anderen System übernehmen"
 	installer "$NEU"
 	installer /opt/sainfra --uebernehmen "$UMZUG_VON" --bestaetigt
@@ -144,12 +157,16 @@ installer /opt/sainfra --sichern "$STICK"
 pruefe_riegel "Nach dem Sichern" "$COMMIT_NEU"
 daten pruefen
 cp -R "$STICK"/Riegel-Sicherung-* "$UMZUG/"
+python3 werkzeuge/testdaten.py herunterladen --merke "$MERKE" --datei "$UMZUG/umzug.riegel"
 
 echo "--- Entfernen samt Daten"
 installer /opt/sainfra --entfernen --daten-loeschen --bestaetigt
 pruefe_entfernt "Nach dem Entfernen samt Daten"
 pruefe "Datenordner gelöscht" nicht test -e "$DATEN"
 pruefe "Konto sainfra gelöscht" nicht id sainfra
+
+echo "--- Umzug: Datei aus der Oberfläche auf einem leeren Rechner hochladen"
+umzug_als_datei "$UMZUG/umzug.riegel"
 
 echo "--- Neu installieren auf einem leeren Rechner"
 installer "$NEU"

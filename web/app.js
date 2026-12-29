@@ -632,7 +632,8 @@ async function schluesselEinrichtenAnsicht() {
   authAnsicht(h("div", { class: "auth-head" },
     h("div", { class: "auth-brand" }, marke()),
     h("h1", { class: "visually-hidden", text: "Riegel" }),
-    h("p", { class: "auth-claim", text: "Letzter Schritt: dein Einrichtungsschlüssel." })), form);
+    h("p", { class: "auth-claim", text: "Letzter Schritt: dein Einrichtungsschlüssel." })), form,
+    h("button", { id: "e-sicherung", type: "button", class: "link-knopf", text: "Von einem anderen Rechner? Sicherung übernehmen", onclick: sicherungStattEinrichtung }));
 }
 
 // ---------- Anwendung: Kopfleiste, Tableiste, Seiten ----------
@@ -910,6 +911,7 @@ async function beendePause(knopf) {
 const BEREICHE = [
   { id: "passwort", titel: "Passwort", ikon: "passwort", gruppe: "Sicherheit", text: "Öffnet Riegel und die Sperrliste." },
   { id: "schluessel", titel: "Einrichtungsschlüssel", ikon: "key", gruppe: "Sicherheit", text: "Hebt erweiterte Sperren auf." },
+  { id: "sicherung", titel: "Sicherung und Umzug", ikon: "download", gruppe: "Sicherheit", text: "Alle Daten in einer Datei mitnehmen." },
   { titel: "Zugang von unterwegs", ikon: "globe", gruppe: "Geräte und Verlauf", text: "DuckDNS, Port und Zertifikat.", href: "geraete/zugang" },
   { titel: "Heimnetz", ikon: "wifi", gruppe: "Geräte und Verlauf", text: "Sperren für Geräte im WLAN.", href: "geraete/heimnetz" },
   { titel: "Verlauf", ikon: "verlauf", gruppe: "Geräte und Verlauf", text: "Aufzeichnen, löschen, Google.", href: "verlauf/einstellungen" },
@@ -964,6 +966,7 @@ function zustandsliste(...paare) {
 const BEREICH_INHALT = {
   passwort: (ctx) => seiteListenPasswort(ctx),
   schluessel: (ctx) => seiteSchluessel(ctx),
+  sicherung: (ctx) => seiteSicherung(ctx),
   ueber: (ctx) => {
     // Nach einem Neuladen ist der Status noch unterwegs: einmal nachziehen, sobald er da ist.
     if (!zustand.status) beiStatus(() => { if (ctx.aktuell()) ctx.fertig(ueberKarte()); });

@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"time"
 	_ "time/tzdata" // Zeitzonen auch im schlanken Container (TZ=Europe/Berlin)
 
@@ -201,7 +202,11 @@ func (p *programm) Start(s service.Service) error {
 		select {
 		case bereit <- err: // Fehler beim Start → Start meldet ihn
 		default:
-			log.Printf("Fehler: %v", err)
+			if errors.Is(err, errNeustart) {
+				log.Printf("%v. Läuft Riegel nicht als Dienst, bitte von Hand starten.", err)
+			} else {
+				log.Printf("Fehler: %v", err)
+			}
 			os.Exit(1) // Fehler im Betrieb → beenden, die Dienstverwaltung startet neu
 		}
 	}()
@@ -267,6 +272,11 @@ func laufeLokal(ctx context.Context, args []string, bereit chan<- error) error {
 	if err != nil {
 		return err
 	}
+	if fertig, err := vollendeUebernahme(o.daten); err != nil {
+		return fmt.Errorf("Sicherung konnte nicht übernommen werden: %w", err)
+	} else if fertig {
+		log.Printf("Riegel läuft jetzt mit den Daten aus der Sicherung.")
+	}
 	sp, err := LadeSpeicher(o.daten)
 	if err != nil {
 		return err
@@ -310,11 +320,18 @@ func laufeLokal(ctx context.Context, args []string, bereit chan<- error) error {
 		WriteTimeout:      30 * time.Second,
 		IdleTimeout:       2 * time.Minute,
 	}
+	neustart := make(chan struct{})
+	web.neustart = sync.OnceFunc(func() { close(neustart) })
+	beendet := make(chan struct{})
 	go func() {
-		<-ctx.Done()
+		defer close(beendet)
+		select {
+		case <-ctx.Done():
+		case <-neustart:
+		}
 		sctx, c := context.WithTimeout(context.Background(), 3*time.Second)
 		defer c()
-		_ = srv.Shutdown(sctx)
+		_ = srv.Shutdown(sctx) // wartet auf laufende Antworten
 	}()
 
 	url := "http://" + ln.Addr().String()
@@ -332,8 +349,17 @@ func laufeLokal(ctx context.Context, args []string, bereit chan<- error) error {
 	if err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
-	return nil
+	<-beendet
+	select {
+	case <-neustart:
+		return errNeustart
+	default:
+		return nil
+	}
 }
+
+// errNeustart beendet Riegel, damit es mit den Daten aus einer Sicherung neu startet.
+var errNeustart = errors.New("Neustart mit den Daten aus der Sicherung")
 
 func laufeAgent(ctx context.Context, args []string, bereit chan<- error) error {
 	o, err := parseAgent(args)

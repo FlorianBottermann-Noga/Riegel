@@ -3,7 +3,7 @@
 # älteren Riegel-Version, Rückweg nach Fehler, Aktualisierung, Wiederholung, Zurück, erneute
 # Aktualisierung, Entfernen mit bleibenden Daten, Neuinstallation auf diesen Daten, Sichern auf
 # einen USB-Stick (exFAT), Entfernen samt Daten, Neuinstallation auf einem leeren Rechner und
-# Übernehmen vom Stick. Dazu gehören Riegel im Infobereich (Riegel.exe, Startmenü, Autostart,
+# Übernehmen vom Stick, dazu denselben Umzug mit der Datei aus der Oberfläche. Dazu gehören Riegel im Infobereich (Riegel.exe, Startmenü, Autostart,
 # Selbsttest), Firewall-Regeln und der Eintrag unter Einstellungen › Apps. Eine Kopie der Sicherung
 # bleibt im Ordner „umzug“.
 # Mit -UmzugVon ORDNER prüft der Test nur, ob Riegel die Sicherung aus ORDNER übernimmt; so prüft
@@ -68,6 +68,10 @@ function Daten([string]$Modus) {
     if ($Modus -eq 'ergaenzen') { $argumente += @('--core', $core) }
     if ($Modus -eq 'anlegen') { $argumente += '--heimnetz' }
     if ((Nativ 'python' $argumente) -ne 0) { throw "Testbestand ($Modus) nicht wie erwartet." }
+}
+
+function Sicherung-Datei([string]$Modus, [string]$Datei) {
+    if ((Nativ 'python' @('werkzeuge/testdaten.py', $Modus, '--merke', $merke, '--datei', $Datei)) -ne 0) { throw "Sicherung als Datei ($Modus) nicht gelungen." }
 }
 
 function Installer([string]$Paket, [string[]]$Argumente) {
@@ -139,6 +143,17 @@ function Pruefe-Entfernt([string]$Anlass) {
     Pruefe ($null -eq (Get-NetUDPEndpoint -LocalAddress 127.0.0.53 -LocalPort 53 -ErrorAction SilentlyContinue)) "${Anlass}: Port 53 auf 127.0.0.53 frei"
 }
 
+# Umzug mit der Datei aus der Oberfläche: auf einem leeren Rechner hochladen, dann wieder leeren.
+function Umzug-Als-Datei([string]$Datei) {
+    Pruefe ((Installer $paketNeu @()) -eq 0) 'Neuinstallation auf leerem Rechner gelingt'
+    Sicherung-Datei 'hochladen' $Datei
+    Pruefe-Riegel 'Nach dem Hochladen der Sicherung' $NeuCommit $paketNeu
+    Daten 'pruefen'
+    Pruefe-Sperre 'Nach dem Hochladen der Sicherung'
+    Pruefe (-not (Test-Path -LiteralPath (Join-Path $core 'uebernahme'))) 'Keine Reste der Übernahme'
+    Pruefe ((Installer $paketNeu @('-Entfernen', '-DatenLoeschen', '-Bestaetigt')) -eq 0) 'Entfernen samt Daten gelingt'
+}
+
 try {
     Write-Host '--- Pakete vorbereiten'
     Paket $paketAlt $AltExe
@@ -146,6 +161,8 @@ try {
     Pruefe (Markiert (Join-Path $paketNeu 'riegel-installieren.ps1')) 'Paket trägt die Download-Markierung'
 
     if ($UmzugVon) {
+        Write-Host '--- Umzug: Datei von einem anderen System hochladen'
+        Umzug-Als-Datei (Join-Path $UmzugVon 'umzug.riegel')
         Write-Host '--- Umzug: Sicherung von einem anderen System übernehmen'
         Pruefe ((Installer $paketNeu @()) -eq 0) 'Neuinstallation gelingt'
         Pruefe ((Installer $programmOrdner @('-Uebernehmen', $UmzugVon, '-Bestaetigt')) -eq 0) 'Übernehmen gelingt'
@@ -224,11 +241,15 @@ try {
     Daten 'pruefen'
     $kopie = Get-ChildItem -LiteralPath $stick -Directory -Filter 'Riegel-Sicherung-*'
     Copy-Item -LiteralPath $kopie.FullName -Destination $umzug -Recurse
+    Sicherung-Datei 'herunterladen' (Join-Path $umzug 'umzug.riegel')
 
     Write-Host '--- Entfernen samt Daten'
     Pruefe ((Installer $paketNeu @('-Entfernen', '-DatenLoeschen', '-Bestaetigt')) -eq 0) 'Entfernen samt Daten gelingt'
     Pruefe-Entfernt 'Nach dem Entfernen samt Daten'
     Pruefe (-not (Test-Path -LiteralPath $daten)) 'Nach dem Entfernen samt Daten: Datenordner gelöscht'
+
+    Write-Host '--- Umzug: Datei aus der Oberfläche auf einem leeren Rechner hochladen'
+    Umzug-Als-Datei (Join-Path $umzug 'umzug.riegel')
 
     Write-Host '--- Neu installieren auf einem leeren Rechner'
     Pruefe ((Installer $paketNeu @()) -eq 0) 'Neuinstallation ohne Daten gelingt'

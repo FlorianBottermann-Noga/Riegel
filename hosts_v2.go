@@ -15,7 +15,27 @@ func starteAgent(ctx context.Context, o agentOptionen) error {
 	if o.kopplung == "" {
 		return errors.New("Der anonyme Listenexport ist geschlossen. Bitte den Agenten in der passwortgeschützten Verwaltung neu koppeln und mit --kopplung betreiben. Bestehende lokale Sperren bleiben erhalten.")
 	}
-	return AgentV2(ctx, o)
+	for {
+		err := AgentV2(ctx, o)
+		if !errors.Is(err, errKopplungNeu) {
+			return err
+		}
+		log.Print("V2-Hosts-Agent: Neue Kopplung mit dem Webfilter dieses Rechners.")
+	}
+}
+
+// errKopplungNeu: Der Webfilter dieses Rechners hat eine andere Kopplung geschrieben, etwa nach dem
+// Übernehmen einer Sicherung. Der Agent beginnt dann mit ihr von vorn.
+var errKopplungNeu = errors.New("neue Kopplung")
+
+// kopplungGeaendert meldet nur eine lesbare und gültige andere Kopplung; sonst bleibt die bisherige.
+func kopplungGeaendert(pfad string, k BrowserKonfig) bool {
+	b, err := os.ReadFile(pfad)
+	if err != nil {
+		return false
+	}
+	var neu BrowserKonfig
+	return json.Unmarshal(b, &neu) == nil && neu != k && pruefeBrowserKonfig(neu) == nil
 }
 
 func ladeGeraeteKopplung(pfad, daten string, folgen bool) (BrowserKonfig, error) {
@@ -100,7 +120,12 @@ func AgentV2(ctx context.Context, o agentOptionen) error {
 		// Bei neuer Kopplung (neuer Schlüssel) passt der alte Cache nicht mehr.
 		if b, err := os.ReadFile(pfad); err == nil {
 			var alt SigniertePolicy
-			if json.Unmarshal(b, &alt) != nil || alt.Zentrale != k.Zentrale {
+			passt := json.Unmarshal(b, &alt) == nil && alt.Zentrale == k.Zentrale
+			if passt {
+				_, err := pruefeHostsPolicy(alt, k, 0)
+				passt = err == nil
+			}
+			if !passt {
 				_ = os.Remove(pfad)
 			}
 		}
@@ -237,6 +262,9 @@ func AgentV2(ctx context.Context, o agentOptionen) error {
 	defer ticker.Stop()
 	var melder fehlerMelder
 	for {
+		if o.kopplungFolgen && kopplungGeaendert(o.kopplung, k) {
+			return errKopplungNeu
+		}
 		if zeile := melder.melde(runde()); zeile != "" {
 			log.Print("V2-Hosts-Agent: ", zeile)
 		}

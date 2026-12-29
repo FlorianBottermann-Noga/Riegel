@@ -263,6 +263,7 @@ jobs:
           node werkzeuge/lokal-start-browser-test.mjs
           node werkzeuge/app-sperre-browser-test.mjs
           node werkzeuge/verlauf-browser-test.mjs
+          node werkzeuge/sicherung-browser-test.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:

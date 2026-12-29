@@ -366,6 +366,7 @@ try {
     await page.getByText(/^Riegel \d+\.\d+\.\d+/).waitFor();
     if (width === 320) await page.screenshot({ path: "browser-ergebnisse/lokal-einstellungen-320.png", fullPage: true });
     for (const [titel, ziel, satz] of [
+      ["Sicherung und Umzug", "sicherung", "Sicherung übernehmen"],
       ["Datenschutz", "datenschutz", "Was auf diesem Rechner gespeichert wird"],
       ["Nutzungsbedingungen", "nutzungsbedingungen", "Gewährleistung und Haftung"],
       ["Hinweise", "hinweise", "Was Riegel nicht kann"],

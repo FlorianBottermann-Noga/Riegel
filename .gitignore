@@ -22,6 +22,7 @@ daten/
 sainfra.json
 riegel-daten/
 Riegel-Sicherung-*/
+*.riegel
 /umzug/
 verlauf/
 

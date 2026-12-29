@@ -48,6 +48,7 @@ type Web struct {
 	google          *GoogleDrive // lädt den Verlauf in das eigene Google Drive
 	googleMu        sync.Mutex
 	googleStart     *googleAnmeldung // laufende Anmeldung bei Google
+	neustart        func()           // beendet Riegel nach dem Übernehmen einer Sicherung; der Dienst startet neu
 
 	mu          sync.Mutex
 	einrichtung *ausstehend // erster Schlüssel (vor der Einrichtung)
@@ -93,6 +94,7 @@ func (w *Web) Handler() http.Handler {
 	w.browserRouten(mux)
 	w.korrekturRouten(mux)
 	w.kontoRouten(mux)
+	w.sicherungRouten(mux)
 	w.filterPrivatRouten(mux)
 	w.schutzRouten(mux)
 	w.lokaleRouten(mux)
@@ -132,7 +134,7 @@ func (w *Web) apiSchutz(next http.Handler) http.Handler {
 					fehler(rw, http.StatusForbidden, "Anfrage abgelehnt.")
 					return
 				}
-				r.Body = http.MaxBytesReader(rw, r.Body, 16<<10)
+				r.Body = http.MaxBytesReader(rw, r.Body, maxAnfrage(r))
 			}
 			// Ohne Anmeldung ist nur das Nötigste erreichbar.
 			if !appZugangOeffentlich(r) && !oeffentlich[r.Method+" "+r.URL.Path] && !w.angemeldet(r) && !(browserAgentPfad(r.URL.Path) && w.browserAuth(r) != "") {

@@ -142,11 +142,48 @@ Gesperrte Namen stehen in `/etc/hosts`. Das deckt genau die gesperrten Namen ab,
 
 So kommen alle Daten von Riegel auf einen neuen oder frisch formatierten Rechner: Sperrliste, Passwort, Einrichtungsschlüssel, Geräte, Einstellungen und Verlauf. Das geht auch **von Windows nach Linux und zurück**. Deine Geräte richtest du danach nicht neu ein.
 
-Du brauchst einen USB-Stick und auf beiden Rechnern Riegel ab Version 5.2.0.
+Auf beiden Rechnern brauchst du Riegel ab Version 5.4.0. Ist der alte Rechner auf einem älteren Stand, [aktualisiere ihn zuerst](#mit-einem-befehl).
 
-### 1. Sichern
+### 1. Sicherung herunterladen
 
-Stick einstecken und am alten Rechner eingeben, hier mit dem Laufwerk `E:`:
+Am alten Rechner in Riegel **Einstellungen › Sicherung und Umzug** öffnen, dein Passwort eingeben und **Herunterladen** wählen. Du bekommst eine Datei `Riegel-Sicherung-<Datum>.riegel`. Leg sie dorthin, wo du sie auf dem neuen Rechner wiederfindest, etwa auf einen USB-Stick oder in deinen Cloudspeicher. **Auf dem Rechner, den du formatierst, geht sie verloren.**
+
+- **Verschlüsselt:** Die Datei lässt sich nur mit dem Passwort öffnen, das beim Herunterladen galt. Vergisst du es, ist sie wertlos. Wähle ein starkes Passwort, wenn du sie außer Haus aufbewahrst: Sie enthält Schlüssel, Zugänge und den Verlauf.
+- **Nur bis jetzt:** Was du danach in Riegel änderst, steht nicht darin.
+- **Nur Riegel:** Alles andere auf dem Rechner sicherst du selbst.
+- **Bleibt der alte Rechner in Betrieb,** entferne Riegel dort nach dem Umzug.
+
+### 2. Solange Riegel aus ist
+
+Deine Geräte fragen bei Riegel nach und laden so lange keine Seiten. Danach geht es von selbst weiter. Brauchst du ein Gerät zwischendurch:
+
+| Gerät | Vorübergehend ohne Riegel |
+| --- | --- |
+| iPhone, iPad | Einstellungen › Allgemein › VPN und Geräteverwaltung › DNS › **Automatisch** |
+| Android | „Privates DNS“ auf **Automatisch** |
+| Chromebook | **Sicheres DNS verwenden** ausschalten |
+| Linux-Laptop, Windows-PC | Browser zurücknehmen, siehe [Linux-Laptop](linux-laptop.md) und [Windows-PC](windows-pc.md); danach neu einrichten |
+
+Bei iPhone, iPad, Android und Chromebook stellst du es nach dem Umzug wieder zurück. Ein Gerät in Riegel zu entfernen ist dafür nicht nötig.
+
+### 3. Riegel installieren und die Datei hochladen
+
+Riegel auf dem neuen Rechner [installieren](#mit-einem-befehl). Beim ersten Öffnen zeigt es einen neuen Einrichtungsschlüssel. Den brauchst du nicht: Wähle darunter **„Von einem anderen Rechner? Sicherung übernehmen“**, dann die Datei und gib ihr Passwort ein.
+
+Riegel prüft die Datei, startet neu und läuft mit deinen Daten. Es gelten wieder das Passwort und der Einrichtungsschlüssel vom alten Rechner. Ist die Datei beschädigt oder stammt sie aus einer neueren Version, ändert sich nichts.
+
+Ist Riegel auf dem Rechner schon eingerichtet, geht es unter **Einstellungen › Sicherung und Umzug**. Das ersetzt alle Daten dort und braucht den Einrichtungsschlüssel dieses Rechners, denn eine ältere Sicherung könnte erweiterte Sperren aufheben.
+
+### 4. Router prüfen
+
+- **Portfreigaben:** Außen 443 und, für Android, außen 853 müssen weiter auf Port 8853 dieses Rechners zeigen. Nach einer Neuinstallation kann ihn der Router als neues Gerät führen. Dann in beiden Freigaben das neue Gerät auswählen.
+- **Heimnetz:** Nutzt du Riegel als DNS für das Heimnetz und hat der Rechner eine neue Adresse, trägst du sie unter **Geräte › Heimnetz** neu ein. Unter Linux gibt der Installer nur TCP 8853 frei; Port 53 gibst du bei aktiver Firewall selbst frei.
+
+### Mit Befehlen und USB-Stick
+
+Der Installer kann dasselbe ohne die Oberfläche, etwa wenn der Verlauf für eine Datei zu groß ist. Diese Sicherung ist **nicht verschlüsselt**. Das geht ab Version 5.2.0.
+
+**Sichern.** Stick einstecken und am alten Rechner eingeben, hier mit dem Laufwerk `E:`:
 
 **Windows**, in einer PowerShell als Administrator:
 
@@ -166,22 +203,7 @@ Riegel hält kurz an, kopiert die Daten in den Ordner `Riegel-Sicherung-<Datum>-
 - **Nur Riegel:** Alles andere auf dem Rechner sicherst du selbst.
 - **Bleibt der alte Rechner in Betrieb,** entferne Riegel dort nach dem Umzug.
 
-### 2. Solange Riegel aus ist
-
-Deine Geräte fragen bei Riegel nach und laden so lange keine Seiten. Danach geht es von selbst weiter. Brauchst du ein Gerät zwischendurch:
-
-| Gerät | Vorübergehend ohne Riegel |
-| --- | --- |
-| iPhone, iPad | Einstellungen › Allgemein › VPN und Geräteverwaltung › DNS › **Automatisch** |
-| Android | „Privates DNS“ auf **Automatisch** |
-| Chromebook | **Sicheres DNS verwenden** ausschalten |
-| Linux-Laptop, Windows-PC | Browser zurücknehmen, siehe [Linux-Laptop](linux-laptop.md) und [Windows-PC](windows-pc.md); danach neu einrichten |
-
-Bei iPhone, iPad, Android und Chromebook stellst du es nach dem Umzug wieder zurück. Ein Gerät in Riegel zu entfernen ist dafür nicht nötig.
-
-### 3. Riegel installieren und die Sicherung übernehmen
-
-Riegel auf dem neuen Rechner [installieren](#mit-einem-befehl). Das Adminpasswort musst du dabei nicht festlegen. Dann den Stick einstecken:
+**Übernehmen.** Riegel auf dem neuen Rechner [installieren](#mit-einem-befehl). Das Adminpasswort musst du dabei nicht festlegen. Dann den Stick einstecken:
 
 **Windows**, in einer PowerShell als Administrator:
 
@@ -197,20 +219,16 @@ sudo /opt/sainfra/riegel-installieren.sh --uebernehmen /media/NAME/STICK
 
 Der Installer nimmt die neueste vollständige Sicherung auf dem Stick, prüft sie und fragt nach. Ist sie beschädigt oder stammt sie aus einer neueren Version, ändert er nichts. Startet Riegel mit ihr nicht, stellt er die bisherigen Daten des Rechners wieder her. Diese liegen danach unter `Altbestand` im Datenordner, im Ordner `Vor-Uebernahme-<Datum>-<Uhrzeit>`.
 
-### 4. Router prüfen
-
-- **Portfreigaben:** Außen 443 und, für Android, außen 853 müssen weiter auf Port 8853 dieses Rechners zeigen. Nach einer Neuinstallation kann ihn der Router als neues Gerät führen. Dann in beiden Freigaben das neue Gerät auswählen.
-- **Heimnetz:** Nutzt du Riegel als DNS für das Heimnetz und hat der Rechner eine neue Adresse, trägst du sie unter **Geräte › Heimnetz** neu ein. Unter Linux gibt der Installer nur TCP 8853 frei; Port 53 gibst du bei aktiver Firewall selbst frei.
-
 ## Was geprüft ist
 
 - **In der CI, Windows und Linux (Ubuntu 24.04 mit aktiver ufw):**
   - Neuinstallation, automatischer Rückweg nach einem Fehler, Aktualisierung, wiederholter Aufruf und der Weg zurück
   - Entfernen mit bleibenden Daten und eine Neuinstallation auf diesen Daten
   - Sichern auf einen USB-Stick, Entfernen samt Daten, Neuinstallation auf dem leeren Rechner und Übernehmen vom Stick
+  - die Sicherung als Datei herunterladen, Entfernen samt Daten, Neuinstallation und Hochladen auf dem leeren Rechner
   - eine beschädigte Sicherung wird abgelehnt, und wenn Riegel mit ihr nicht startet, kommen die bisherigen Daten zurück
   - die Installation mit einem Befehl: Eine falsche oder fehlende Prüfsumme bricht ab, ein zweiter Aufruf ändert nichts
   - unter Windows außerdem, dass die installierten Dateien keine Download-Markierung mehr tragen
-- **In der CI, Umzug über Kreuz:** Ein Linux-Rechner übernimmt die Sicherung vom Windows-Rechner und umgekehrt. Danach stimmen Passwort, Sperren, Gerät, Verlauf und Google-Zugang.
+- **In der CI, Umzug über Kreuz:** Ein Linux-Rechner übernimmt die Sicherung vom Windows-Rechner und umgekehrt, als Datei und vom Stick. Danach stimmen Passwort, Sperren, Gerät, Verlauf und Google-Zugang.
 - **Auf einem echten Rechner:** mehrere Aktualisierungen und das Sichern auf einen USB-Stick unter Windows 11.
-- **Noch nicht geprüft:** Neuinstallation, Übernehmen und Entfernen auf einem echten Windows-Rechner, der Doppelklick auf `Riegel installieren.cmd`, die Nachfrage nach Administratorrechten beim Befehl, die Deinstallation über Einstellungen › Apps und jede Installation auf einem echten Linux-Rechner.
+- **Noch nicht geprüft:** der Umzug mit der Datei auf echten Rechnern mit echten Geräten, Neuinstallation, Übernehmen und Entfernen auf einem echten Windows-Rechner, der Doppelklick auf `Riegel installieren.cmd`, die Nachfrage nach Administratorrechten beim Befehl, die Deinstallation über Einstellungen › Apps und jede Installation auf einem echten Linux-Rechner.
