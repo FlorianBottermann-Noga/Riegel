@@ -127,10 +127,12 @@ function nutzungsText() {
     titel("6. Deine Daten"),
     absatz("Riegel speichert alles auf deinem Rechner. Was genau, steht unter „Datenschutz“."),
     titel("7. Rechte und Lizenz"),
-    absatz("Riegel steht unter der PolyForm Noncommercial License 1.0.0. Verbindlich ist ihr englischer Text in der Datei „LICENSE“. Kurz gesagt:"),
+    absatz("Riegel ist Open Source und steht unter der GNU General Public License, Version 3 (GPL 3). Verbindlich ist ihr englischer Text in der Datei „LICENSE“. Kurz gesagt:"),
     punkte(
-      "Erlaubt sind private Nutzung, gemeinnützige Organisationen, Schulen, Hochschulen und Behörden. Sie dürfen Riegel nutzen, ändern und unter derselben Lizenz weitergeben.",
-      "Nicht erlaubt ist kommerzielle Nutzung, etwa Riegel zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen. Dafür braucht es vorher eine eigene Erlaubnis des Herausgebers. Anfragen an mail@bottermann-noga.com."),
+      "Jeder darf Riegel kostenlos nutzen, ansehen und ändern, auch beruflich.",
+      "Du darfst Riegel weitergeben, auch verändert und auch gegen Geld. Dann gehören die GPL 3 und der Quelltext dazu.",
+      "Diese Nutzungsbedingungen schränken deine Rechte aus der GPL 3 nicht ein."),
+    absatz("Den Quelltext findest du über ", projektLink(), "."),
     absatz("Bausteine anderer gelten unter ihren eigenen Lizenzen, siehe „Lizenzen“."),
     titel("8. Änderungen"),
     absatz("Mit einer neuen Version von Riegel können sich diese Hinweise und die Lizenz ändern. Es gilt der Stand, der in deiner Version oben angegeben ist."));
@@ -143,7 +145,7 @@ function lizenzenText() {
   return lesetext(
     titel("Riegel"),
     h("div", { class: "zeilen" },
-      baustein("Riegel", "PolyForm Noncommercial 1.0.0", "© 2026 Florian Bottermann-Noga")),
+      baustein("Riegel", "GPL-3.0", "© 2026 Florian Bottermann-Noga")),
     titel("Im Programm enthalten"),
     h("div", { class: "zeilen" },
       baustein("Go und seine Standardbibliothek", "BSD-3-Clause", "Programmiersprache und Grundfunktionen"),

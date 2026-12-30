@@ -98,7 +98,7 @@ jobs:
             echo "curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/installieren.sh | sudo sh"
             echo '```'
             echo
-            echo "[Anleitung]($blob/docs/installation.md) · [Neuerungen]($blob/NEUERUNGEN.md) · [Lizenz: nur nicht-kommerzielle Nutzung]($blob/LICENSE)"
+            echo "[Anleitung]($blob/docs/installation.md) · [Neuerungen]($blob/NEUERUNGEN.md) · [Lizenz: GPL 3]($blob/LICENSE)"
             echo
             echo "Geprüft in Riegel CI ([Lauf]($ADRESSE)), Commit \`$GITHUB_SHA\`. Die Prüfsumme steht neben jeder Datei. Die Pakete sind [nicht code-signiert]($blob/docs/entscheidungen.md#keine-code-signatur)."
           } > notizen.md

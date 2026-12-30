@@ -27,10 +27,4 @@ Ein Beitrag ist fertig, wenn alle Jobs von „Riegel CI“ für genau diesen Com
 
 ## Lizenz deines Beitrags
 
-Riegel steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE). Wer Riegel kommerziell nutzen will, braucht eine eigene Erlaubnis von Florian Bottermann-Noga. Damit das auch mit Beiträgen anderer geht, gilt: Mit einem Beitrag
-
-- bestätigst du, dass du ihn selbst geschrieben hast oder weitergeben darfst,
-- räumst du Florian Bottermann-Noga unentgeltlich, dauerhaft, weltweit und unwiderruflich das Recht ein, ihn als Teil von Riegel zu nutzen, zu ändern, weiterzugeben und unter jeder Lizenz zu lizenzieren, auch kommerziell,
-- bleibt er dein Beitrag: Du darfst ihn weiter verwenden, wie du willst.
-
-Schreib dazu in den Pull Request: „Ich stimme den Bedingungen in CONTRIBUTING.md zu.“
+Riegel steht unter der [GNU General Public License, Version 3](LICENSE). Mit einem Beitrag (Code, Text, Daten, Grafik) bestätigst du, dass du ihn selbst geschaffen hast oder ihn beitragen darfst, und stellst ihn unter dieselbe Lizenz (GPL-3.0-only). Deine eigenen Rechte an deinem Beitrag bleiben dir.

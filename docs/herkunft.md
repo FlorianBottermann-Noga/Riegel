@@ -4,7 +4,7 @@ Riegel ist eigenständig geschrieben, zu einem großen Teil mit Unterstützung v
 
 ## Riegel
 
-Riegel steht unter der [PolyForm Noncommercial License 1.0.0](../LICENSE), auch in jedem Paket. Inhaber der Rechte ist Florian Bottermann-Noga. Kommerzielle Nutzung braucht eine eigene Erlaubnis, siehe [README](../README.md#lizenz).
+Riegel ist Open Source und steht unter der [GNU General Public License, Version 3](../LICENSE), auch in jedem Paket. Inhaber der Rechte ist Florian Bottermann-Noga. Mehr dazu im [README](../README.md#lizenz).
 
 ## Bausteine im Programm
 

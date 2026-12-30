@@ -52,6 +52,6 @@ Riegel sperrt Websites und zeigt auf Wunsch, welche aufgerufen wurden. Mehr soll
 
 Das Programm heißt intern noch `sainfra`, die Dienste `SAInfraCore` und `SAInfraAgent`, die Ordner unter Windows „SlowAutomatics Infrastructure“. Das ist der frühere Projektname. Er bleibt, bis es für vorhandene Installationen einen sicheren Weg zur Umbenennung gibt.
 
-## Nicht-kommerzielle Lizenz
+## Open Source unter der GPL 3
 
-Privatpersonen, gemeinnützige Organisationen, Schulen und Behörden sollen Riegel frei nutzen können. Geld verdienen soll damit niemand ohne Absprache. Deshalb steht Riegel unter der [PolyForm Noncommercial License 1.0.0](../LICENSE). Der Quellcode ist offen einsehbar, „Open Source“ im Sinne der Open Source Initiative ist das aber nicht, denn dafür müsste auch kommerzielle Nutzung erlaubt sein.
+Riegel steht seit dem 30. Dezember 2026 unter der [GNU General Public License, Version 3](../LICENSE), vorher unter der PolyForm Noncommercial License. Jeder soll Riegel nutzen, prüfen, ändern und weitergeben können, auch beruflich. Die GPL sorgt dafür, dass veränderte Fassungen offen bleiben: Wer sie weitergibt, gibt auch ihren Quelltext weiter.

@@ -67,14 +67,17 @@ Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungss
 
 ## Lizenz
 
-© 2026 Florian Bottermann-Noga. Riegel steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE).
+© 2026 Florian Bottermann-Noga. **Riegel ist Open Source** und steht unter der [GNU General Public License, Version 3](LICENSE) (GPL-3.0-only).
 
-- **Erlaubt und kostenlos:** private Nutzung, gemeinnützige Organisationen, Schulen, Hochschulen, öffentliche Forschung und Behörden. Sie dürfen Riegel nutzen, ändern und mit derselben Lizenz und dem Urheberhinweis weitergeben.
-- **Nicht erlaubt ohne eigene Erlaubnis:** jede kommerzielle Nutzung. Dazu gehört, Riegel oder Teile davon zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen.
-- **Kommerzielle Nutzung: bitte vorher fragen.** Florian Bottermann-Noga steht einer kommerziellen Nutzung grundsätzlich offen gegenüber, möchte aber vorher ausdrücklich kontaktiert und um Einwilligung gebeten werden: per E-Mail an [mail@bottermann-noga.com](mailto:mail@bottermann-noga.com) oder öffentlich mit einem [Issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose) „Kommerzielle Nutzung anfragen“. Dieser Hinweis ist noch keine Erlaubnis. Ohne ausdrückliche schriftliche Zusage gibt es keine.
-- **Commercial use:** The author is open to it in principle, but asks to be contacted expressly beforehand and asked for consent: mail@bottermann-noga.com ([contact details](#kontakt)). This note is not a permission.
+- **Nutzen:** Jeder darf Riegel kostenlos nutzen, privat wie beruflich, auch in Unternehmen und Behörden.
+- **Ansehen und ändern:** Der Quelltext liegt offen. Du darfst ihn lesen, ändern und weiterverwenden.
+- **Weitergeben:** Du darfst Riegel weitergeben, auch verändert und auch gegen Geld. Dann gehören die GPL 3 und der Quelltext dazu, und Änderungen müssen erkennbar sein.
 
-Diese Zusammenfassung ist keine Lizenz. Verbindlich ist der englische Text in [LICENSE](LICENSE). Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
+Das gilt auch für alle früheren Versionen in diesem Repository, selbst wenn dort noch die PolyForm Noncommercial License steht. Diese Zusammenfassung ist keine Lizenz: Verbindlich ist der englische Text in [LICENSE](LICENSE). Der [Haftungsausschluss](#haftungsausschluss) ergänzt ihn (Abschnitt 7 a der GPL).
+
+Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
+
+*Riegel is open source under the [GNU General Public License, version 3](LICENSE) (GPL-3.0-only): anyone may use, study, change and share it, commercially too. Whoever passes it on, changed or not, has to do so under the GPL 3 and with the source code. This also applies to all earlier versions in this repository.*
 
 ## Privates Projekt
 

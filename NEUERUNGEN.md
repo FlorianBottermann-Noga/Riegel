@@ -1,5 +1,9 @@
 # Neuerungen
 
+## Nächste Version
+
+- **Open Source:** Riegel steht jetzt unter der [GNU General Public License, Version 3](LICENSE). Jeder darf es kostenlos nutzen, ändern und weitergeben, auch beruflich.
+
 ## 5.5.0
 
 - **Aktualisieren mit einem Klick:** Unter Einstellungen › Aktualisieren holt „Jetzt aktualisieren“ die neueste Version von GitHub, prüft ihre Prüfsumme und installiert sie. Vorher sichert Riegel den bisherigen Stand; startet die neue Version nicht, kehrt es zu ihm zurück. Auf 5.5.0 selbst kommst du noch einmal mit dem [Installationsbefehl](docs/installation.md#mit-einem-befehl).
