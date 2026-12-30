@@ -44,40 +44,46 @@ jobs:
         os: [windows-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
-    permissions: {}
+    permissions:
+      contents: read
     env:
       ROH: https://raw.githubusercontent.com/${{ github.repository }}/main
-      NEUESTE: https://github.com/${{ github.repository }}/releases/latest
+      # Ohne Anmeldung beantwortet GitHub je Adresse nur 60 Anfragen in der Stunde, und die Rechner von
+      # GitHub Actions teilen sich ihre Adressen. Deshalb kommt die Auskunft über die neueste Version
+      # mit Anmeldung und von diesem Rechner. Skript, Paket und Prüfsumme sind die veröffentlichten.
+      RIEGEL_QUELLE: http://127.0.0.1:9124/version.json
     steps:
-      # GitHub beantwortet je Adresse nur wenige Anfragen ohne Anmeldung, und die Rechner von GitHub
-      # Actions teilen sich ihre Adressen. Deshalb bis zu vier Anläufe mit Pause.
+      - name: Auskunft über die neueste Version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir auskunft
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > auskunft/version.json
+          jq -r .tag_name auskunft/version.json
       - name: Windows
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          $programm = "$env:ProgramFiles\SlowAutomatics Infrastructure\sainfra.exe"
-          foreach ($anlauf in 1..4) {
-            try { irm "$env:ROH/installieren.ps1" | iex } catch { "Anlauf ${anlauf}: $_" }
-            if (Test-Path $programm) { break }
-            if ($anlauf -lt 4) { Start-Sleep -Seconds 120 }
-          }
-          $soll = (curl.exe -fsSLI --retry 3 -o NUL -w '%{url_effective}' $env:NEUESTE).Split('/')[-1]
-          $ist = (& $programm version --json | ConvertFrom-Json).version
-          "veröffentlicht: $soll, installiert: $ist"
+          $server = Start-Process python -ArgumentList '-m', 'http.server', '9124', '--bind', '127.0.0.1', '--directory', 'auskunft' -PassThru -WindowStyle Hidden
+          curl.exe -fsS -o NUL --retry 30 --retry-delay 1 --retry-connrefused $env:RIEGEL_QUELLE
+          irm "$env:ROH/installieren.ps1" | iex
+          Stop-Process -Id $server.Id
+          $soll = (Get-Content auskunft/version.json -Raw | ConvertFrom-Json).tag_name
+          $ist = (& "$env:ProgramFiles\SlowAutomatics Infrastructure\sainfra.exe" version --json | ConvertFrom-Json).version
+          "Neueste Version: $soll, installiert: $ist"
           if ("v$ist" -ne $soll) { throw 'Installiert ist nicht die neueste Version.' }
           if (-not (Invoke-RestMethod http://127.0.0.1:8053/api/bereit).bereit) { throw 'Der Webfilter ist nicht bereit.' }
       - name: Linux
         if: runner.os == 'Linux'
         run: |
           set -euo pipefail
-          for anlauf in 1 2 3 4; do
-            if curl -fsSL "$ROH/installieren.sh" | sudo sh; then break; fi
-            [ "$anlauf" -lt 4 ] || exit 1
-            sleep 120
-          done
-          soll=$(basename "$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' "$NEUESTE")")
+          python3 -m http.server 9124 --bind 127.0.0.1 --directory auskunft >/dev/null 2>&1 &
+          curl -fsS -o /dev/null --retry 30 --retry-delay 1 --retry-connrefused "$RIEGEL_QUELLE"
+          curl -fsSL --retry 3 "$ROH/installieren.sh" | sudo RIEGEL_QUELLE="$RIEGEL_QUELLE" sh
+          soll=$(jq -r .tag_name auskunft/version.json)
           ist=$(/opt/sainfra/sainfra version --json | jq -r .version)
-          echo "veröffentlicht: $soll, installiert: $ist"
+          echo "Neueste Version: $soll, installiert: $ist"
           test "v$ist" = "$soll"
           curl -fsS http://127.0.0.1:8053/api/bereit | jq -e .bereit
 
