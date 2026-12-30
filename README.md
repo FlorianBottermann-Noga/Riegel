@@ -76,6 +76,24 @@ Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungss
 
 Diese Zusammenfassung ist keine Lizenz. Verbindlich ist der englische Text in [LICENSE](LICENSE). Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
 
+## Haftungsausschluss
+
+Florian Bottermann-Noga hat Riegel nach bestem Wissen und Gewissen entwickelt, getestet und optimiert, auch mit Hilfe von künstlicher Intelligenz. Trotzdem kann der Code Fehler enthalten. **Du nutzt Riegel auf eigenes Risiko.** Sichere deine Daten regelmäßig und prüfe wichtige Ergebnisse selbst.
+
+Riegel wird kostenlos und ohne Gewähr bereitgestellt. Die Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz das zulässt, etwa für Schäden durch Fehler im Code, Datenverlust, Ausfälle oder falsche Ergebnisse.
+
+Nicht ausgeschlossen ist die Haftung bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, für arglistig verschwiegene Mängel sowie nach dem Produkthaftungsgesetz und anderen zwingenden Vorschriften.
+
+Riegel gibt keine Zusage, dass jede gewünschte Seite gesperrt wird oder jede erlaubte erreichbar bleibt. Mehr dazu steht im Programm unter „Nutzungsbedingungen“.
+
+### Disclaimer
+
+Florian Bottermann-Noga has developed, tested and optimised Riegel to the best of his knowledge and belief, also with the help of artificial intelligence. The code may still contain errors. **You use Riegel at your own risk.** Back up your data regularly and check important results yourself.
+
+Riegel is provided free of charge and without warranty. Liability for damage arising from its use is excluded as far as the law allows, for example for damage caused by errors in the code, data loss, outages or wrong results.
+
+Liability is not excluded for intent and gross negligence, for injury to life, body or health, for defects that were fraudulently concealed, or under the German Product Liability Act and other mandatory law. If the language versions differ, the German one applies.
+
 ## Kontakt
 
 Florian Bottermann-Noga<br>
