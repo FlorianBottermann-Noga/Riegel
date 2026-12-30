@@ -130,7 +130,7 @@ function nutzungsText() {
     absatz("Riegel steht unter der PolyForm Noncommercial License 1.0.0. Verbindlich ist ihr englischer Text in der Datei „LICENSE“. Kurz gesagt:"),
     punkte(
       "Erlaubt sind private Nutzung, gemeinnützige Organisationen, Schulen, Hochschulen und Behörden. Sie dürfen Riegel nutzen, ändern und unter derselben Lizenz weitergeben.",
-      "Nicht erlaubt ist kommerzielle Nutzung, etwa Riegel zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen. Dafür braucht es vorher eine eigene Erlaubnis des Herausgebers."),
+      "Nicht erlaubt ist kommerzielle Nutzung, etwa Riegel zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen. Dafür braucht es vorher eine eigene Erlaubnis des Herausgebers. Anfragen an mail@bottermann-noga.com."),
     absatz("Bausteine anderer gelten unter ihren eigenen Lizenzen, siehe „Lizenzen“."),
     titel("8. Änderungen"),
     absatz("Mit einer neuen Version von Riegel können sich diese Hinweise und die Lizenz ändern. Es gilt der Stand, der in deiner Version oben angegeben ist."));

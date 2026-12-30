@@ -12,4 +12,4 @@ Riegel ist für private, gemeinnützige und öffentliche Zwecke frei. Jede komme
 
 **Wie bist du erreichbar?**
 
-Dieses Issue ist öffentlich. Bitte keine vertraulichen Angaben machen; ein Verweis auf eine Website mit Kontaktmöglichkeit reicht.
+Dieses Issue ist öffentlich. Vertraulich geht es per E-Mail: mail@bottermann-noga.com. Bitte hier keine vertraulichen Angaben machen; ein Verweis auf eine Website mit Kontaktmöglichkeit reicht.

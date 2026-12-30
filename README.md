@@ -71,10 +71,20 @@ Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungss
 
 - **Erlaubt und kostenlos:** private Nutzung, gemeinnützige Organisationen, Schulen, Hochschulen, öffentliche Forschung und Behörden. Sie dürfen Riegel nutzen, ändern und mit derselben Lizenz und dem Urheberhinweis weitergeben.
 - **Nicht erlaubt ohne eigene Erlaubnis:** jede kommerzielle Nutzung. Dazu gehört, Riegel oder Teile davon zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen.
-- **Kommerzielle Nutzung: bitte vorher fragen.** Florian Bottermann-Noga steht einer kommerziellen Nutzung grundsätzlich offen gegenüber, möchte aber vorher ausdrücklich kontaktiert und um Einwilligung gebeten werden: mit einem [Issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose) „Kommerzielle Nutzung anfragen“. Dieser Hinweis ist noch keine Erlaubnis. Ohne ausdrückliche schriftliche Zusage gibt es keine.
-- **Commercial use:** The author is open to it in principle, but asks to be contacted expressly beforehand and asked for consent ([open an issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose)). This note is not a permission.
+- **Kommerzielle Nutzung: bitte vorher fragen.** Florian Bottermann-Noga steht einer kommerziellen Nutzung grundsätzlich offen gegenüber, möchte aber vorher ausdrücklich kontaktiert und um Einwilligung gebeten werden: per E-Mail an [mail@bottermann-noga.com](mailto:mail@bottermann-noga.com) oder öffentlich mit einem [Issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose) „Kommerzielle Nutzung anfragen“. Dieser Hinweis ist noch keine Erlaubnis. Ohne ausdrückliche schriftliche Zusage gibt es keine.
+- **Commercial use:** The author is open to it in principle, but asks to be contacted expressly beforehand and asked for consent: mail@bottermann-noga.com ([contact details](#kontakt)). This note is not a permission.
 
 Diese Zusammenfassung ist keine Lizenz. Verbindlich ist der englische Text in [LICENSE](LICENSE). Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
+
+## Kontakt
+
+Florian Bottermann-Noga<br>
+Im Hufschmied 8<br>
+45894 Gelsenkirchen<br>
+Nordrhein-Westfalen, Deutschland
+
+E-Mail: [mail@bottermann-noga.com](mailto:mail@bottermann-noga.com)<br>
+Website: [bottermann-noga.com](https://bottermann-noga.com)
 
 ## Mitmachen
 
