@@ -71,7 +71,8 @@ Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungss
 
 - **Erlaubt und kostenlos:** private Nutzung, gemeinnützige Organisationen, Schulen, Hochschulen, öffentliche Forschung und Behörden. Sie dürfen Riegel nutzen, ändern und mit derselben Lizenz und dem Urheberhinweis weitergeben.
 - **Nicht erlaubt ohne eigene Erlaubnis:** jede kommerzielle Nutzung. Dazu gehört, Riegel oder Teile davon zu verkaufen, in ein bezahltes Angebot einzubauen oder in einem Unternehmen einzusetzen.
-- **Kommerzielle Nutzung anfragen:** mit einem [Issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose) „Kommerzielle Nutzung anfragen“. Ohne ausdrückliche Zusage gibt es keine Erlaubnis.
+- **Kommerzielle Nutzung: bitte vorher fragen.** Florian Bottermann-Noga steht einer kommerziellen Nutzung grundsätzlich offen gegenüber, möchte aber vorher ausdrücklich kontaktiert und um Einwilligung gebeten werden: mit einem [Issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose) „Kommerzielle Nutzung anfragen“. Dieser Hinweis ist noch keine Erlaubnis. Ohne ausdrückliche schriftliche Zusage gibt es keine.
+- **Commercial use:** The author is open to it in principle, but asks to be contacted expressly beforehand and asked for consent ([open an issue](https://github.com/FlorianBottermann-Noga/Riegel/issues/new/choose)). This note is not a permission.
 
 Diese Zusammenfassung ist keine Lizenz. Verbindlich ist der englische Text in [LICENSE](LICENSE). Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
 
