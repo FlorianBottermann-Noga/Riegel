@@ -1,0 +1,105 @@
+name: Riegel Wochenprüfung
+
+# Jede Woche, auch wenn niemand etwas ändert: Sind Sicherheitslücken in Go oder den Bausteinen
+# bekannt geworden, und lässt sich die veröffentlichte Version noch mit den Befehlen aus dem README
+# installieren? Riegel CI läuft nur bei einem Push oder Pull Request. Veröffentlicht nichts.
+on:
+  schedule:
+    - cron: '17 5 * * 3'
+  push:
+    paths: ['.github/workflows/wochenpruefung.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  luecken:
+    name: Bekannte Sicherheitslücken in Go und den Bausteinen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+      - name: govulncheck für Linux und Windows
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          "$(go env GOPATH)/bin/govulncheck" ./...
+          GOOS=windows "$(go env GOPATH)/bin/govulncheck" ./...
+
+  befehl:
+    name: Installation von außen (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions: {}
+    env:
+      ROH: https://raw.githubusercontent.com/${{ github.repository }}/main
+      NEUESTE: https://github.com/${{ github.repository }}/releases/latest
+    steps:
+      # GitHub beantwortet je Adresse nur wenige Anfragen ohne Anmeldung, und die Rechner von GitHub
+      # Actions teilen sich ihre Adressen. Deshalb bis zu vier Anläufe mit Pause.
+      - name: Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $programm = "$env:ProgramFiles\SlowAutomatics Infrastructure\sainfra.exe"
+          foreach ($anlauf in 1..4) {
+            try { irm "$env:ROH/installieren.ps1" | iex } catch { "Anlauf ${anlauf}: $_" }
+            if (Test-Path $programm) { break }
+            if ($anlauf -lt 4) { Start-Sleep -Seconds 120 }
+          }
+          $soll = (curl.exe -fsSLI --retry 3 -o NUL -w '%{url_effective}' $env:NEUESTE).Split('/')[-1]
+          $ist = (& $programm version --json | ConvertFrom-Json).version
+          "veröffentlicht: $soll, installiert: $ist"
+          if ("v$ist" -ne $soll) { throw 'Installiert ist nicht die neueste Version.' }
+          if (-not (Invoke-RestMethod http://127.0.0.1:8053/api/bereit).bereit) { throw 'Der Webfilter ist nicht bereit.' }
+      - name: Linux
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          for anlauf in 1 2 3 4; do
+            if curl -fsSL "$ROH/installieren.sh" | sudo sh; then break; fi
+            [ "$anlauf" -lt 4 ] || exit 1
+            sleep 120
+          done
+          soll=$(basename "$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' "$NEUESTE")")
+          ist=$(/opt/sainfra/sainfra version --json | jq -r .version)
+          echo "veröffentlicht: $soll, installiert: $ist"
+          test "v$ist" = "$soll"
+          curl -fsS http://127.0.0.1:8053/api/bereit | jq -e .bereit
+
+  # Ein Lauf nach Zeitplan hat keinen Zuschauer: Schlägt er fehl, steht es als Issue im Repository
+  # (eines, das offen bleibt, bis es jemand schließt). Einzelheiten stehen nur im Lauf.
+  melden:
+    name: Fehlschlag melden
+    needs: [luecken, befehl]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Issue anlegen oder ergänzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          titel='Wochenprüfung fehlgeschlagen'
+          text="Die wöchentliche Prüfung hat etwas gefunden. Einzelheiten: $LAUF"
+          nummer=$(gh issue list --state open --limit 200 --json number,title | jq -r --arg t "$titel" '[.[] | select(.title == $t)][0].number // empty')
+          if [ -n "$nummer" ]; then gh issue comment "$nummer" --body "$text"; else gh issue create --title "$titel" --body "$text"; fi
