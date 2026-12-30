@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -62,10 +62,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -116,10 +116,10 @@ jobs:
       # Das ältere Paket ist derselbe Quellstand mit anderer Kennung; der Installer vergleicht nur den Commit.
       ALT_COMMIT: '1111111111111111111111111111111111111111'
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -144,7 +144,7 @@ jobs:
             -AltExe (Resolve-Path sainfra-alt.exe) -AltCommit $env:ALT_COMMIT
           if ($LASTEXITCODE -ne 0) { exit 1 }
       # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: umzug-windows
           path: umzug/
@@ -158,10 +158,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -180,7 +180,7 @@ jobs:
       - name: Installation mit einem Befehl und Aktualisieren über die Oberfläche prüfen
         run: werkzeuge/befehl-test.sh paket-neu "$GITHUB_SHA" paket-alt 1111111111111111111111111111111111111111
       # Die Sicherung mit Testdaten für den Job „Umzug“, der sie auf dem anderen System übernimmt.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: umzug-linux
           path: umzug/
@@ -204,10 +204,10 @@ jobs:
       contents: read
       actions: read # Sicherung aus demselben Lauf laden
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -243,10 +243,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
       - name: Browser-Pruefung vorbereiten
@@ -266,7 +266,7 @@ jobs:
           node werkzeuge/verlauf-browser-test.mjs
           node werkzeuge/sicherung-browser-test.mjs
           node werkzeuge/aktualisierung-browser-test.mjs
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: browser-ergebnisse-${{ github.sha }}-${{ github.run_attempt }}
@@ -280,10 +280,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: '1.26.x'
           check-latest: true
@@ -298,14 +298,14 @@ jobs:
           python werkzeuge/pakete.py
           cd dist/pakete
           sha256sum --check SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: riegel-pakete-${{ github.sha }}-${{ github.run_attempt }}
           path: dist/pakete/
           if-no-files-found: error
           retention-days: 30
       # Einzeldownload für Windows-Rechner.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: riegel-windows-x64-${{ github.sha }}-${{ github.run_attempt }}
           path: |
@@ -314,7 +314,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       # Einzeldownload für Linux-Rechner mit Intel oder AMD.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: riegel-linux-x64-${{ github.sha }}-${{ github.run_attempt }}
           path: |
