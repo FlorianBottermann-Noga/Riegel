@@ -76,6 +76,12 @@ Alle Daten bleiben auf deinem Rechner. Riegel hat keine Werbung, keine Nutzungss
 
 Diese Zusammenfassung ist keine Lizenz. Verbindlich ist der englische Text in [LICENSE](LICENSE). Bausteine anderer behalten ihre eigenen Lizenzen, siehe [Herkunft und Lizenzen](docs/herkunft.md).
 
+## Privates Projekt
+
+Riegel ist ein rein privates Projekt von Florian Bottermann-Noga. Es ist außerhalb seiner Arbeitszeit und ausschließlich mit privaten Ressourcen entstanden und hat nichts mit seiner beruflichen Tätigkeit in der öffentlichen Verwaltung zu tun.
+
+*Riegel is a purely private project by Florian Bottermann-Noga. It was created outside his working hours, using private resources only, and has nothing to do with his professional work in public administration.*
+
 ## Haftungsausschluss
 
 Florian Bottermann-Noga hat Riegel nach bestem Wissen und Gewissen entwickelt, getestet und optimiert, auch mit Hilfe von künstlicher Intelligenz. Trotzdem kann der Code Fehler enthalten. **Du nutzt Riegel auf eigenes Risiko.** Sichere deine Daten regelmäßig und prüfe wichtige Ergebnisse selbst.
